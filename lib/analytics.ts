@@ -57,6 +57,7 @@ const PAGE_KEYS: Record<string, string> = {
   "/": "home",
   "/robotic-surgery/": "robotic",
   "/breast-cancer-hospital-bangalore/": "breast",
+  "/breast-cancer-faq/": "breast-faq",
   "/book-your-appoinment-page/": "book",
   "/about-us/": "about",
   "/colon-cancer-hospital-bangalore/": "colorectal",

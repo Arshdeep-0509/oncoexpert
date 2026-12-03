@@ -8,7 +8,8 @@ Pages so far: **Home** (`/`), **Robotic Surgery** (`/robotic-surgery/`), **Breas
 URL's spelling, kept for SEO), **About Us** (`/about-us/`), **Colorectal Cancer**
 (`/colon-cancer-hospital-bangalore/`), **Endometrial Cancer** (`/endometrial-cancer-hospital-bangalore/`),
 **Lung Cancer** (`/lung-cancer-in-bangalore/`), **Ovarian Cancer** (`/ovarian-cancer-hospital/`),
-**Thyroid Cancer** (`/thyroid-cancer/`), **Urology** (`/urology/`) and **Stomach Cancer** (`/stomach-cancer/`).
+**Thyroid Cancer** (`/thyroid-cancer/`), **Urology** (`/urology/`), **Stomach Cancer** (`/stomach-cancer/`) and
+**Breast Cancer FAQs** (`/breast-cancer-faq/`, the breast theme; extends the breast page's FAQ, which links to it).
 They share one site shell and one set of section components; each page has its own theme, except booking
 and about, which share the `care` theme.
 
@@ -33,6 +34,7 @@ and about, which share the `care` theme.
 | `npm run format`        | Prettier (write); `format:check` to check                        |
 | `npm run images [page]` | fetch + resize a page's photos, make its og.jpg (default breast) |
 | `npx knip`              | unused files, exports, types, packages                           |
+| `npm run audit:faq`     | checks the built /breast-cancer-faq/ (run after `npm run build`) |
 
 Before committing: `npm run typecheck && npm run lint && npm run format:check && npm run build`.
 
@@ -113,6 +115,21 @@ components/
                              hero-styles.ts), Understanding (+ StomachWall; understanding.css, prefix `gastro-u-`),
                              WarningSigns (the shared SymptomGrid), Modalities (+ ModalityCard, the treatment
                              journey; modalities.css, prefix `gastro-m-`), Approach (the shared TechniqueCompare)
+  pages/breast-cancer-faq/   /breast-cancer-faq/ (breast theme). FaqHero (+ FaqRibbon; faq.css, prefix `bfaq-`,
+                             faq-styles.ts); FaqToc (island: + faq-toc/ TocRail (lg+ sticky rail; the section in
+                             view lists its H3s), TocBar (sticky "On this page" bar + bottom sheet listing every
+                             H3), use-active-anchor, scroll-to-anchor); FaqSection (one H2, its questions, then any
+                             children); QuestionBlock (H3 + HeadingLink + AnswerText + its diagram from
+                             diagrams.tsx, side by side from xl unless the question is `layout: "wide"`);
+                             HeadingLink (island: the "#" link and copy-link button beside every H3);
+                             layout-styles.ts (the rail + 760px reading-column grid); topic-icons.ts;
+                             diagram-fx.ts / diagram-fx.css (the shared one-time entrances, prefix `bfu-`).
+                             Diagrams by section: understanding/ (RiskOrbit + CellStrip and the islands RiskNodes,
+                             RiskBullets, RiskHighlight; SpreadMap; EarlyDetection + SignIcon), treatment/
+                             (TherapyWheel + WheelRing, ChemoTiming, ChemoComfort, TargetedLock, CombinationPuzzle,
+                             TreatmentJourney), hormone/ (HormoneCompare, EstrogenFactors), costs/ (CostExplorer:
+                             prices from the breast page's pricing.cards, never retyped), oncoxpert/
+                             (OncoxpertSection + TumorBoard: the #oncoxpert body, behind `showOncoxpertSection`)
 content/
   types.ts                   shared content types (SectionTone, SectionLook, Review, …)
   site.ts                    nav, contact, socials, clinics, footer, WhatsApp, appointment services, a11y labels
@@ -131,8 +148,9 @@ lib/
   appointment-schema.ts      zod schema shared by the form and the server
   seo.ts                     metadata / viewport helpers
   jsonld.ts                  JSON-LD: shared nodes (Physician, MedicalClinic, FAQ questions) and one-@graph builders:
-                             cancerPageGraph, bookingGraph, aboutGraph (+ breadcrumb, condition, FAQPage, Offer nodes)
-  llms.ts                    /llms.txt and /llms-full.txt text from the registry and the content
+                             cancerPageGraph, faqPageGraph, bookingGraph, aboutGraph (+ breadcrumb, condition, FAQPage, Offer nodes)
+  llms.ts                    /llms.txt and /llms-full.txt text from the registry and the content (+ the FAQ page's questions)
+  faq-text.ts                faqAnswerText: one FAQ answer as plain text (FAQPage JSON-LD, llms-full.txt)
   format.ts                  formatRupees, initials, localNow (datetime-local min)
   booking.ts                 bookingHref(service?, note?, from?): the booking page URL every appointment
                              button links to; serviceFromSlug (the form reads ?service=)
@@ -153,6 +171,8 @@ scripts/
   make-portrait-cutout.mjs   one-off: Dr. Sunil's head cut out of the portrait (Home hero ring)
   motion-audit.mjs           npm run audit:motion (motion table per page)
   content-audit.mjs          npm run audit:content (SOURCE / NEW / PENDING per page)
+  faq-audit.mjs              npm run audit:faq (the built /breast-cancer-faq/: headings, JSON-LD, meta, sitemap,
+                             llms.txt, every CLIENT string of the brief verbatim; run after a build)
 public/images/               brand/ locations/ home/ breast-cancer/ robotic/ book-appointment/ about-us/
                              colorectal-cancer/ endometrial-cancer/ lung-cancer/ ovarian-cancer/
                              thyroid-cancer/ urology/ stomach-cancer/
@@ -316,9 +336,11 @@ the same values as `variant`.
 - Tag every block:
   - `// SOURCE: EXISTING`: copied from the live page. Render exactly.
   - `// SOURCE: DOCTOR`: from the doctor's own document. Render exactly.
+  - `// SOURCE: CLIENT (render exactly)`: text the client supplied for a page (first used on
+    /breast-cancer-faq/: its title, description, H1, H2s and answers).
   - `// SOURCE: NEW`: labels or headings we added, pending the doctor's approval.
   - `// PENDING DOCTOR: …`: something only the doctor can confirm.
-- Never paraphrase, shorten or "improve" EXISTING or DOCTOR text; only listed, approved fixes. Review
+- Never paraphrase, shorten or "improve" EXISTING, DOCTOR or CLIENT text; only listed, approved fixes. Review
   quotes keep the reviewers' own spelling.
 - Numbers are numbers in content; totals are computed (`sumBy`), never typed in.
 - Images: `next/image` everywhere, real `width`/`height` from the manifest, correct `sizes`,
@@ -445,6 +467,7 @@ content files, so a figure changed there changes everywhere.
 | Booking                                                           | WebPage (speakable: the H1) · MedicalClinic + ReserveAction (target: the form) · BreadcrumbList                                                                                                                                                                                                                                                                                                                                   |
 | About                                                             | ProfilePage (mainEntity: the Physician) · Physician · MedicalClinic · BreadcrumbList                                                                                                                                                                                                                                                                                                                                              |
 | Colorectal, Endometrial, Lung, Ovarian, Thyroid, Urology, Stomach | MedicalWebPage (about the MedicalCondition, speakable, audience Patient; `reviewedBy` + `lastReviewed` once approved) · MedicalCondition (name, alternateName, possibleTreatment, signOrSymptom: from the page only) · Physician · MedicalClinic · BreadcrumbList · FAQPage (only while the quick answers render) · Offer per package (INR; a starting price as `priceSpecification.minPrice`; only once the prices are approved) |
+| Breast Cancer FAQs                                                | MedicalWebPage (about the MedicalCondition "Breast cancer", audience Patient, speakable; mainEntity the FAQPage) · FAQPage (all 12 questions; every answer renders in full; answers from the same content via lib/faq-text.ts) · BreadcrumbList · MedicalClinic                                                                                                                                                                   |
 | Home, Robotic, Breast                                             | their own graphs from the shared nodes in lib/jsonld.ts; speakable; `reviewedBy` + `lastReviewed` once approved (Robotic, Breast)                                                                                                                                                                                                                                                                                                 |
 
 **Waiting for the doctor (approvals.ts, all false)**: the definitions under each H1, the quick answers
@@ -1078,3 +1101,14 @@ over 5s pause on hover / focus or with the hero's 48px pause button, and stop of
   (data-offscreen) and are off with reduced motion; the intro timing is unchanged. About's Experience band keeps its
   button (not a hero). Set the switch to true to show them all again. Note: without a visible pause control, loops
   longer than 5s miss WCAG 2.2.2 (Pause, Stop, Hide) for visitors who have not set reduced motion.
+- Breast Cancer FAQs (`/breast-cancer-faq/`): complete (3 Dec 2026), on the breast theme and shell; linked from the breast
+  page's FAQ ("See all breast cancer questions"). Every word is in content/pages/breast-cancer-faq.ts; the client's text
+  is tagged `SOURCE: CLIENT (render exactly)`. Hero with a self-drawing ribbon, topic chips and the computed stat line;
+  the TOC (desktop rail, phone bar + sheet); five H2 topics with 12 H3 questions, each with an animated diagram and a
+  text alternative (hidden list or table, or real text); a "#" link and a copy-link button beside every H3.
+  #costs reads the breast page's `pricing.cards` (never retyped) and has a hidden price table. #oncoxpert is
+  PENDING DOCTOR: until the client sends its copy it holds only imported EXISTING / DOCTOR sentences from the breast page
+  (four NEW sub-headings); `showOncoxpertSection` hides it, with its TOC entry and chip. One @graph (MedicalWebPage,
+  FAQPage of all 12, BreadcrumbList, MedicalClinic); /llms.txt lists the 12 questions, /llms-full.txt their answers.
+  `npm run audit:faq` checks the built page; the motion audit now also reads `animation-name` rules (more rows for
+  About, Colorectal and others: all "final state" under reduced motion).

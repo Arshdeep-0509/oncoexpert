@@ -766,6 +766,12 @@ export const faq = {
   title: "Questions women often ask",
   // SOURCE: NEW (contact card after the questions)
   contactTitle: "Still have a question?",
+  // SOURCE: NEW. PENDING DOCTOR: approve. (Link under the cards to /breast-cancer-faq/)
+  allQuestions: {
+    label: "See all breast cancer questions",
+    href: "/breast-cancer-faq/",
+    cta: "breast:faq:all-questions",
+  },
   items: [
     {
       question: "What treatments are available for breast cancer at OncoXpert?",

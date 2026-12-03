@@ -12,6 +12,8 @@ import { stomachSeo } from "@/content/pages/stomach-cancer.seo";
 import { approvals } from "@/content/shared/approvals";
 import { organization as org } from "@/content/shared/organization";
 import { site } from "@/content/site";
+import { meta as faqMeta, topics as faqTopics } from "@/content/pages/breast-cancer-faq";
+import { faqAnswerText } from "@/lib/faq-text";
 
 /*
  * /llms.txt and /llms-full.txt (llmstxt.org): a plain-text summary of the practice for AI answer
@@ -37,6 +39,8 @@ const purposes: Partial<Record<keyof typeof pages, string>> = {
     "Robotic cancer surgery with the da Vinci system: benefits, the cancers it treats, recovery and surgery numbers.",
   "breast-cancer-hospital-bangalore":
     "Breast cancer treatment: diagnosis, surgery options, outcomes, care financing, the surgeon and FAQs.",
+  "breast-cancer-faq":
+    "Breast cancer questions answered: causes, how it spreads, treatment options (chemotherapy, targeted and hormone therapy), treatment costs in Bangalore and care at OncoXpert.",
   "book-your-appoinment-page": bookSeo.purpose,
   "about-us": aboutSeo.purpose,
 };
@@ -68,12 +72,32 @@ function pageLines() {
   });
 }
 
-/** /llms.txt: the practice, then one line per page. */
-export function llmsTxt() {
-  return [...header(), "", "## Pages", "", ...pageLines(), ""].join("\n");
+/**
+ * The breast cancer FAQ page's questions, each linked to its own anchor; with `answers`, each
+ * followed by its whole answer (the same text as the page and its FAQPage). SOURCE: CLIENT.
+ */
+function faqLines(answers: boolean) {
+  return [
+    "",
+    "## Breast cancer questions",
+    "",
+    `Page: ${faqMeta.canonical}`,
+    ...faqTopics.flatMap((t) =>
+      t.questions.flatMap((q) =>
+        answers
+          ? ["", `### ${q.question}`, "", `${faqMeta.canonical}#${q.id}`, "", faqAnswerText(q)]
+          : [`- [${q.question}](${faqMeta.canonical}#${q.id})`],
+      ),
+    ),
+  ];
 }
 
-/** /llms-full.txt: as llms.txt, plus each cancer page's condition facts (and, once approved, its answers). */
+/** /llms.txt: the practice, then one line per page, then the FAQ page's questions. */
+export function llmsTxt() {
+  return [...header(), "", "## Pages", "", ...pageLines(), ...faqLines(false), ""].join("\n");
+}
+
+/** /llms-full.txt: as llms.txt, plus each cancer page's condition facts (and, once approved, its answers), and the FAQ page's questions with their answers. */
 export function llmsFullTxt() {
   const sections = (Object.keys(cancer) as (keyof typeof pages)[]).flatMap((key) => {
     const seo = cancer[key];
@@ -94,5 +118,5 @@ export function llmsFullTxt() {
       ...(approvals.quickAnswers ? seo.quickAnswers.flatMap((q) => ["", `### ${q.question}`, "", q.answer]) : []),
     ];
   });
-  return [...header(), "", "## Pages", "", ...pageLines(), ...sections, ""].join("\n");
+  return [...header(), "", "## Pages", "", ...pageLines(), ...sections, ...faqLines(true), ""].join("\n");
 }

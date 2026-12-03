@@ -1,0 +1,104 @@
+/* ==================================================================
+   /breast-cancer-faq/: hero motif and entrances. Plain CSS, prefix `bfaq-` (CSS modules are not
+   available: see "Page CSS" in docs/PROJECT.md). Class names: faq-styles.ts.
+   - Default styles are the final state (ribbon drawn, everything visible). All motion sits in
+     prefers-reduced-motion: no-preference and animates transform, opacity or stroke-dashoffset.
+   - Entrances wait for the intro preloader (--intro, pinned by the hero's MotionToggle).
+   - The ribbon's drift loop stops with the hero's pause button (data-paused) and off-screen
+     (data-offscreen), both set by MotionToggle on #hero.
+   - The gradient text repeats the breast hero's technique (own copy: a CSS file shared by two
+     pages becomes its own chunk and changes the first page's stylesheets).
+   ================================================================== */
+
+.bfaq-hero {
+  --intro: var(--intro-delay, 0s);
+  --rise: 14px;
+}
+@media (min-width: 768px) {
+  .bfaq-hero {
+    --rise: 20px;
+  }
+}
+
+.bfaq-step {
+  animation-delay: calc(var(--intro) + var(--d, 0s));
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Italic rose gradient: the H1's "Frequently Asked Questions" (as the breast hero's emphasis line). */
+.bfaq-gradientText {
+  background-image: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  padding-right: 0.08em; /* italic overhang */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Ribbon outline: drawn lines (pathLength 1). */
+.bfaq-ribbon {
+  overflow: visible;
+}
+.bfaq-ribbonLine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.bfaq-drift {
+  transform-origin: 50% 40%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bfaq-fadeUp {
+    animation-name: bfaq-fadeUp;
+    animation-duration: 0.7s;
+  }
+
+  /* The outline draws itself (back line first, then the front), then the whole motif drifts. */
+  .bfaq-ribbonLine {
+    animation: bfaq-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(var(--intro) + var(--d, 0.3s));
+  }
+  .bfaq-drift {
+    animation: bfaq-drift 18s ease-in-out infinite alternate both;
+    animation-delay: calc(var(--intro) + 2.8s);
+  }
+  .bfaq-hero[data-paused] .bfaq-drift,
+  .bfaq-hero[data-offscreen] .bfaq-drift {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bfaq-fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes bfaq-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bfaq-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-10px, 14px, 0) rotate(-4deg);
+  }
+}

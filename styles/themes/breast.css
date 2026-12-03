@@ -20,6 +20,9 @@
   --petal: #f9c9d6; /* decoration */
   --gold: #e8a33d; /* tiny highlights on plum only (stars, sparkles) */
   --line: #f3d9e1; /* borders */
+  /* Reassurance (the FAQ page's "early diagnosis" card): sage text on a mint tint, 5.4:1 */
+  --reassure: #2f6f52;
+  --reassure-soft: #eaf6ef;
 
   --grad-hero:
     radial-gradient(60% 55% at 85% 15%, rgb(249 201 214 / 0.75), transparent 70%),

@@ -35,6 +35,10 @@ const PAGES = {
     dirs: ["components/pages/urology"],
     shared: [],
   },
+  "Breast Cancer FAQ": {
+    dirs: ["components/pages/breast-cancer-faq"],
+    shared: [],
+  },
   Stomach: {
     dirs: ["components/pages/stomach-cancer"],
     shared: ["components/shared/symptom-grid"],
@@ -65,7 +69,12 @@ function rules(file) {
     } else if (c === "}") {
       const sel = stack.pop() ?? "";
       const body = buf;
-      const m = body.match(/animation:\s*([^;]+);/);
+      // The shorthand, or animation-name with its duration and iteration count in the same rule.
+      const named = body.match(/animation-name:\s*([^;]+);/);
+      const part = (p) => body.match(new RegExp(`animation-${p}:\\s*([^;]+);`))?.[1] ?? "";
+      const m =
+        body.match(/animation:\s*([^;]+);/) ??
+        (named ? [null, `${named[1]} ${part("duration")} ${part("iteration-count")}`.trim()] : null);
       if (m && !sel.startsWith("@keyframes") && !/^(from|to|\d+%)/.test(sel)) {
         out.push({
           sel: sel.replace(/\s+/g, " "),

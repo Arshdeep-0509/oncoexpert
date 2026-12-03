@@ -179,6 +179,51 @@ export function cancerPageGraph({ meta, seo, breadcrumb, physicianDescription }:
   };
 }
 
+type FaqGraphInput = {
+  meta: PageMeta;
+  breadcrumb: readonly { label: string; href: string }[];
+  /** The condition the page is about, e.g. "Breast cancer". */
+  about: string;
+  /** Every question on the page with its whole answer as text (every one renders visibly). */
+  questions: readonly { question: string; answer: string }[];
+};
+
+/**
+ * One @graph for an FAQ page (/breast-cancer-faq/): a MedicalWebPage about the MedicalCondition
+ * (audience Patient, speakable, reviewed once approved), the FAQPage with every question, the
+ * BreadcrumbList and the MedicalClinic it is published by. FAQPage is allowed here because every
+ * answer is rendered on the page in full.
+ */
+export function faqPageGraph({ meta, breadcrumb, about, questions }: FaqGraphInput) {
+  const url = meta.canonical;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${url}#condition` },
+        mainEntity: { "@id": `${url}#faq` },
+        audience: { "@type": "Patient" },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        primaryImageOfPage: abs(meta.ogImage.src),
+        speakable,
+        publisher: { "@id": org.clinicId },
+        ...review(),
+      },
+      { "@type": "MedicalCondition", "@id": `${url}#condition`, name: about },
+      faqPageNode(url, questions),
+      breadcrumbNode(url, breadcrumb),
+      clinicNode(),
+    ],
+  };
+}
+
 /**
  * The booking page: a WebPage about the MedicalClinic, which carries a ReserveAction whose target
  * is this page (the appointment form).

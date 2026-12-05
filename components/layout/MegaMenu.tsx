@@ -23,6 +23,8 @@ type MegaMenuProps = {
   onDark: boolean;
   pathname: string | null;
   variant: HeaderVariant;
+  /** Show the "all" row linking to `href` under the items. Off for a dropdown with no overview page. */
+  overview?: boolean;
 };
 
 /** Per-variant panel styles ("dark" is the robotic page's original panel). */
@@ -43,7 +45,7 @@ const PANEL = {
  * "Our Services" dropdown: a 2-column panel with a footer row linking to the services page.
  * Radix handles Esc, outside click, arrow keys and focus; it opens with fade + 8px slide.
  */
-export function MegaMenu({ label, href, items, onDark, pathname, variant }: MegaMenuProps) {
+export function MegaMenu({ label, href, items, onDark, pathname, variant, overview = true }: MegaMenuProps) {
   const active = [href, ...items.map((c) => c.href)].some((href) => isActivePath(pathname, href));
   const panel = PANEL[variant];
 
@@ -106,24 +108,26 @@ export function MegaMenu({ label, href, items, onDark, pathname, variant }: Mega
           })}
         </ul>
 
-        <div className="mt-2 border-t border-line pt-2">
-          <NavigationMenuLink
-            asChild
-            className={cn(
-              "group/all min-h-11 flex-row items-center justify-between rounded-xl px-3 text-[15px] font-semibold text-accent hover:bg-surface-alt hover:text-accent-hover focus:bg-surface-alt focus:text-accent-hover",
-              focusRing,
-            )}
-          >
-            <Link href={href} prefetch={prefetchFor(href)}>
-              {label}
-              <ArrowRight
-                className="size-4 text-accent transition-transform duration-300 ease-out-expo group-hover/all:translate-x-1"
-                strokeWidth={ICON_STROKE}
-                aria-hidden="true"
-              />
-            </Link>
-          </NavigationMenuLink>
-        </div>
+        {overview ? (
+          <div className="mt-2 border-t border-line pt-2">
+            <NavigationMenuLink
+              asChild
+              className={cn(
+                "group/all min-h-11 flex-row items-center justify-between rounded-xl px-3 text-[15px] font-semibold text-accent hover:bg-surface-alt hover:text-accent-hover focus:bg-surface-alt focus:text-accent-hover",
+                focusRing,
+              )}
+            >
+              <Link href={href} prefetch={prefetchFor(href)}>
+                {label}
+                <ArrowRight
+                  className="size-4 text-accent transition-transform duration-300 ease-out-expo group-hover/all:translate-x-1"
+                  strokeWidth={ICON_STROKE}
+                  aria-hidden="true"
+                />
+              </Link>
+            </NavigationMenuLink>
+          </div>
+        ) : null}
       </NavigationMenuContent>
     </NavigationMenuItem>
   );

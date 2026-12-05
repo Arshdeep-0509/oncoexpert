@@ -63,18 +63,20 @@ export function ServicesAccordion({ navItem, pathname, variant, rowLink }: Servi
                 </li>
               );
             })}
-            <li>
-              <SheetClose asChild>
-                <Link
-                  href={navItem.href}
-                  prefetch={prefetchFor(navItem.href)}
-                  className="flex min-h-12 items-center justify-between rounded-xl px-1.5 text-base font-semibold text-accent transition-colors hover:bg-surface-alt"
-                >
-                  {navItem.label}
-                  <ArrowRight className="size-4" strokeWidth={ICON_STROKE} aria-hidden="true" />
-                </Link>
-              </SheetClose>
-            </li>
+            {navItem.dropdownOnly ? null : (
+              <li>
+                <SheetClose asChild>
+                  <Link
+                    href={navItem.href}
+                    prefetch={prefetchFor(navItem.href)}
+                    className="flex min-h-12 items-center justify-between rounded-xl px-1.5 text-base font-semibold text-accent transition-colors hover:bg-surface-alt"
+                  >
+                    {navItem.label}
+                    <ArrowRight className="size-4" strokeWidth={ICON_STROKE} aria-hidden="true" />
+                  </Link>
+                </SheetClose>
+              </li>
+            )}
           </ul>
         </AccordionContent>
       </AccordionItem>

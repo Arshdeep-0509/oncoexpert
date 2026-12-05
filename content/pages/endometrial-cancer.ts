@@ -401,7 +401,7 @@ export const surgeon = {
   // SOURCE: EXISTING (label); NEW (the service it preselects)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
   // SOURCE: NEW (the name links to About Us; analytics label)
-  profile: { href: "/about-us/", cta: "endometrial:surgeon:profile" },
+  profile: { href: "/dr-sunil-navalgund/", cta: "endometrial:surgeon:profile" },
   image: "doctor",
 } as const satisfies SurgeonContent;
 

@@ -15,7 +15,7 @@ const builtPaths = new Set([
   "/robotic-surgery/",
   "/breast-cancer-hospital-bangalore/",
   "/book-your-appoinment-page/",
-  "/about-us/",
+  "/dr-sunil-navalgund/",
   "/colon-cancer-hospital-bangalore/",
   "/endometrial-cancer-hospital-bangalore/",
   "/lung-cancer-in-bangalore/",
@@ -23,6 +23,12 @@ const builtPaths = new Set([
   "/thyroid-cancer/",
   "/urology/",
   "/stomach-cancer/",
+  // Resources menu (blank placeholders for now, not in the registry or sitemap)
+  "/blog/",
+  "/forum/",
+  "/media-coverage/",
+  "/case-studies/",
+  "/events/",
 ]);
 
 /** next/link's `prefetch` for `href`: the default (the page loads in the background once the link is on

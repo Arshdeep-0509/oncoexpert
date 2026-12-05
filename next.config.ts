@@ -15,7 +15,8 @@ const nextConfig: NextConfig = {
       ["/endometrial-cancer-treatment-bangalore", "/endometrial-cancer-hospital-bangalore/"],
       ["/ovarian-cancer-treatment", "/ovarian-cancer-hospital/"],
       ["/our-services", "/#services"],
-      ["/about", "/about-us/"],
+      ["/about", "/dr-sunil-navalgund/"],
+      ["/about-us", "/dr-sunil-navalgund/"],
       ["/home-2", "/"],
       ["/contact", "/book-your-appoinment-page/"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));

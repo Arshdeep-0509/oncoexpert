@@ -81,7 +81,7 @@ export const pages = {
   "about-us": {
     slug: "about-us",
     lastModified: "2026-11-05",
-    path: "/about-us/",
+    path: "/dr-sunil-navalgund/",
     title: aboutMeta.title,
     theme: "care",
     themeColor: "#FBF8F4",

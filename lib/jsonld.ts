@@ -365,7 +365,7 @@ export function aboutGraph(meta: PageMeta, physicianDescription: string) {
       clinicNode(),
       breadcrumbNode(url, [
         { label: "Home", href: "/" },
-        { label: "About Us", href: new URL(url).pathname },
+        { label: "Dr. Sunil Navalgund", href: new URL(url).pathname },
       ]),
     ],
   };

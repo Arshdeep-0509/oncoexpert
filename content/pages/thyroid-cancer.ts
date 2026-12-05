@@ -459,7 +459,7 @@ export const surgeon = {
   badges: [{ icon: "award", label: "Robotic Oncology Fellow" }],
   // SOURCE: NEW (the live block has no buttons; labels as on the lung and ovarian pages)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
-  link: { label: "View Full Profile", href: "/about-us/" },
+  link: { label: "View Full Profile", href: "/dr-sunil-navalgund/" },
   image: "doctor",
 } as const satisfies {
   name: string;

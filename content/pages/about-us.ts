@@ -41,7 +41,7 @@ export const meta = {
   // PENDING DOCTOR: approve the description.
   description:
     "Meet Dr. Sunil Navalgund, surgical oncologist in Bengaluru: his training, robotic and laparoscopic cancer surgery, experience and the OncoXpert clinics.",
-  canonical: "https://oncoxpert.in/about-us/",
+  canonical: "https://oncoxpert.in/dr-sunil-navalgund/",
   ogImage: aboutOgImage,
 } as const satisfies PageMeta;
 
@@ -130,12 +130,12 @@ export const hero = {
     primary: {
       label: "Book Consultation",
       service: "Consultation",
-      href: bookingHref("Consultation", null, "/about-us/"),
+      href: bookingHref("Consultation", null, "/dr-sunil-navalgund/"),
     },
     secondary: {
       label: "Get Second Opinion",
       service: "Second Opinion",
-      href: bookingHref("Second Opinion", null, "/about-us/"),
+      href: bookingHref("Second Opinion", null, "/dr-sunil-navalgund/"),
     },
   },
   // SOURCE: EXISTING

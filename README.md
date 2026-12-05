@@ -7,7 +7,7 @@ Navalgund in Bengaluru:
 - **Robotic Surgery**: `/robotic-surgery/`
 - **Breast Cancer**: `/breast-cancer-hospital-bangalore/`
 - **Book Appointment**: `/book-your-appoinment-page/` (the live address, misspelling included)
-- **About Us**: `/about-us/`
+- **Dr. Sunil Navalgund** (formerly About Us): `/dr-sunil-navalgund/`
 - **Colorectal Cancer**: `/colon-cancer-hospital-bangalore/`
 - **Endometrial Cancer**: `/endometrial-cancer-hospital-bangalore/`
 - **Lung Cancer**: `/lung-cancer-in-bangalore/` (the live address)

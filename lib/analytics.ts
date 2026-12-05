@@ -60,7 +60,7 @@ const PAGE_KEYS: Record<string, string> = {
   "/breast-cancer-faq/": "breast-faq",
   "/breast-cancer-treatment-advancements/": "breast-advancements",
   "/book-your-appoinment-page/": "book",
-  "/about-us/": "about",
+  "/dr-sunil-navalgund/": "about",
   "/colon-cancer-hospital-bangalore/": "colorectal",
   "/endometrial-cancer-hospital-bangalore/": "endometrial",
   "/lung-cancer-in-bangalore/": "lung",

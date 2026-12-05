@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SectionTone } from "@/content/types";
-import type { AppointmentService } from "@/content/site";
+import type { AppointmentService, NavChild } from "@/content/site";
 import { pageList } from "@/content/pages";
 import { site } from "@/content/site";
 import { relatedSection } from "@/content/shared/sections";
@@ -24,7 +24,9 @@ type RelatedTreatmentsProps = {
 // The rebuilt cancer pages in the Services menu's order and words (site.nav, EXISTING).
 const built = new Set(pageList.map((p) => p.path));
 const services = site.nav
-  .flatMap((item) => ("children" in item && item.children ? item.children : []))
+  .flatMap((item): readonly NavChild[] =>
+    "children" in item && !("dropdownOnly" in item) ? (item.children ?? []) : [],
+  )
   .filter((s) => built.has(s.href));
 
 /**
@@ -35,7 +37,7 @@ const services = site.nav
 export function RelatedTreatments({ path, page, service, tone = "surface" }: RelatedTreatmentsProps) {
   const others = services.filter((s) => s.href !== path);
   const links = [
-    { label: relatedSection.about, href: "/about-us/", key: "about" },
+    { label: relatedSection.about, href: "/dr-sunil-navalgund/", key: "about" },
     { label: relatedSection.book, href: bookingHref(service, null, path), key: "book" },
     { label: relatedSection.home, href: "/", key: "home" },
   ];

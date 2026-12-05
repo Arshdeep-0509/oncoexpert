@@ -693,7 +693,7 @@ export const surgeon = {
   // SOURCE: EXISTING (button label from the robotic page)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
   // SOURCE: NEW (the name links to About Us; analytics label)
-  profile: { href: "/about-us/", cta: "breast:surgeon:profile" },
+  profile: { href: "/dr-sunil-navalgund/", cta: "breast:surgeon:profile" },
   image: {
     src: "/images/brand/dr-sunil-navalgund.png",
     // SOURCE: NEW

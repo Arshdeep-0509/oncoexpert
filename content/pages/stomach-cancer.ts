@@ -423,7 +423,7 @@ export const surgeon = {
   // SOURCE: NEW (the live block has no buttons; label as on the other cancer pages)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
   // SOURCE: NEW (the name links to the profile, analytics label)
-  profile: { href: "/about-us/", cta: "stomach:surgeon:profile" },
+  profile: { href: "/dr-sunil-navalgund/", cta: "stomach:surgeon:profile" },
   image: "doctor",
 } as const satisfies {
   title: string;

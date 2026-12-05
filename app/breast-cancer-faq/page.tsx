@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { SectionTone } from "@/content/types";
 import { pages } from "@/content/pages";
-import { hero, pageSlug, tocLabels, topics } from "@/content/pages/breast-cancer-faq";
+import { advancementsLink, hero, pageSlug, tocLabels, topics } from "@/content/pages/breast-cancer-faq";
 import { breastImages } from "@/content/pages/breast-cancer.images";
 import { structuredData } from "@/content/pages/breast-cancer";
 import { cn } from "@/lib/utils";
@@ -11,10 +11,11 @@ import { pageMetadata, pageViewport } from "@/lib/seo";
 
 import { JsonLd } from "@/components/shared/JsonLd";
 import { FaqHero } from "@/components/pages/breast-cancer-faq/FaqHero";
-import { FaqToc } from "@/components/pages/breast-cancer-faq/FaqToc";
+import { PageToc } from "@/components/shared/page-toc/PageToc";
 import { FaqSection } from "@/components/pages/breast-cancer-faq/FaqSection";
 import { OncoxpertSection } from "@/components/pages/breast-cancer-faq/oncoxpert/OncoxpertSection";
-import { faqAnchors } from "@/components/pages/breast-cancer-faq/layout-styles";
+import { SectionNextLink } from "@/components/pages/breast-cancer-faq/SectionNextLink";
+import { faqAnchors, faqGrid, faqRail } from "@/components/pages/breast-cancer-faq/layout-styles";
 import { Locations } from "@/components/shared/Locations";
 import { FinalCta } from "@/components/shared/FinalCta";
 
@@ -64,10 +65,11 @@ export default function BreastCancerFaqPage() {
       <FaqHero /> {/* #hero  hero gradient */}
       {/* The TOC fills this wrapper: sticky bar under lg, sticky rail beside the sections from lg */}
       <div className={cn("relative", faqAnchors)}>
-        <FaqToc topics={tocTopics} labels={tocLabels} />
+        <PageToc topics={tocTopics} labels={tocLabels} gridClassName={faqGrid} railClassName={faqRail} />
         {topics.map((topic, i) => (
           <FaqSection key={topic.id} topic={topic} index={i} tone={toneAt(i)}>
             {topic.id === "oncoxpert" ? <OncoxpertSection /> : null}
+            {topic.id === "treatment-options" ? <SectionNextLink link={advancementsLink} /> : null}
           </FaqSection>
         ))}
       </div>

@@ -1,0 +1,124 @@
+/* ==================================================================
+   /breast-cancer-treatment-advancements/ hero: entrances and "The shift" diagram.
+   Plain CSS, prefix `bta-` (see "Page CSS" in docs/PROJECT.md). Class names: hero-styles.ts.
+   - Default styles are the final state (drawn, washed, every cluster and beam in place).
+   - Everything plays once after the intro preloader (--intro, pinned by the hero's MotionToggle);
+     nothing loops. The MotionToggle's pause (data-paused) and reduced motion show the final state.
+   - Transform, opacity and stroke-dashoffset only.
+   - The gradient text repeats the breast hero's technique (own copy: a CSS file shared by two pages
+     becomes its own chunk and changes the first page's stylesheets).
+   ================================================================== */
+
+.bta-hero {
+  --intro: var(--intro-delay, 0s);
+  --rise: 14px;
+}
+@media (min-width: 768px) {
+  .bta-hero {
+    --rise: 20px;
+  }
+}
+
+/* Italic rose gradient: "latest advancements" in the H1 */
+.bta-gradientText {
+  background-image: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+  padding-right: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* SVG parts that scale around their own centre */
+.bta-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Drawn lines: pathLength="1" on the element */
+.bta-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bta-step {
+    animation-delay: calc(var(--intro) + var(--d, 0s));
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .bta-fadeUp {
+    animation-name: bta-fadeUp;
+    animation-duration: 0.7s;
+  }
+  .bta-pop {
+    animation-name: bta-pop;
+    animation-duration: 0.6s;
+  }
+  .bta-fade {
+    animation-name: bta-fade;
+    animation-duration: 0.8s;
+  }
+  .bta-wash {
+    animation-name: bta-wash;
+    animation-duration: 1.4s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .bta-draw.bta-step {
+    animation-name: bta-draw;
+    animation-duration: var(--dur, 0.8s);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* Paused (the hero's MotionToggle): show the final state */
+  .bta-hero[data-paused] .bta-step {
+    animation: none;
+  }
+}
+
+@keyframes bta-fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes bta-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes bta-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bta-wash {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes bta-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

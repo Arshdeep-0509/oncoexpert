@@ -2,7 +2,7 @@
 
 import type { TherapyKey, therapyWheel } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
-import { at, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, fx } from "@/components/shared/diagram-fx/diagram-fx";
 import { therapyIcons } from "@/components/pages/breast-cancer-faq/treatment/therapy-icons";
 
 type Therapy = (typeof therapyWheel.therapies)[number];

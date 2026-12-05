@@ -5,7 +5,7 @@ import type { riskOrbit } from "@/content/pages/breast-cancer-faq";
 import { cn, focusRing } from "@/lib/utils";
 import { riskIcons } from "@/components/pages/breast-cancer-faq/understanding/risk-icons";
 import { riskBulletId, useRiskHighlight } from "@/components/pages/breast-cancer-faq/understanding/RiskHighlight";
-import { at, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 type Factor = (typeof riskOrbit.factors)[number];
 

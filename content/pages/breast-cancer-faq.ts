@@ -13,7 +13,7 @@
  * STEP 1 of 5: meta, hero and the table of contents are filled; the five section bodies are
  * typed and intentionally EMPTY. Steps 2–5 fill them.
  */
-import type { PageMeta } from "@/content/types";
+import type { PageMeta, TocIcon } from "@/content/types";
 import { breastOgImage } from "@/content/pages/breast-cancer.images";
 import { outcomes, overview, planning, pricing, surgeon, surgery, whyTrust } from "@/content/pages/breast-cancer";
 import { sumBy } from "@/lib/utils";
@@ -51,7 +51,7 @@ export const meta = {
 export type FaqTopicId = "understanding" | "treatment-options" | "hormone-therapy" | "costs" | "oncoxpert";
 
 /** Icons of the topic chips and TOC entries (mapped in components/pages/breast-cancer-faq/topic-icons.ts). */
-export type FaqTopicIcon = "ribbon" | "stethoscope" | "pill" | "indian-rupee" | "hospital";
+export type FaqTopicIcon = Extract<TocIcon, "ribbon" | "stethoscope" | "pill" | "indian-rupee" | "hospital">;
 
 /**
  * One block of an answer:
@@ -976,4 +976,11 @@ export const topics: readonly FaqTopic[] = toc
 export const counts = {
   questions: topics.reduce((n, t) => n + t.questions.length, 0),
   topics: topics.length,
+} as const;
+
+// SOURCE: NEW. PENDING DOCTOR: approve. (At the end of #treatment-options: the advancements page)
+export const advancementsLink = {
+  label: "Latest advancements in breast cancer treatment",
+  href: "/breast-cancer-treatment-advancements/",
+  cta: "breast-faq:treatment-options:advancements",
 } as const;

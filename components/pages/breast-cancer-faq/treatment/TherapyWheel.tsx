@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { therapyWheel, type TherapyKey } from "@/content/pages/breast-cancer-faq";
 import { cn, focusRing } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 import { therapyIcons } from "@/components/pages/breast-cancer-faq/treatment/therapy-icons";
 import { WheelRing } from "@/components/pages/breast-cancer-faq/treatment/WheelRing";
 

@@ -179,6 +179,80 @@ export function cancerPageGraph({ meta, seo, breadcrumb, physicianDescription }:
   };
 }
 
+type ArticleGraphInput = {
+  meta: PageMeta;
+  breadcrumb: readonly { label: string; href: string }[];
+  /** The condition the page is about, e.g. "Breast cancer". */
+  about: string;
+  /** The article's headline: the page's H1. */
+  headline: string;
+  /** When the content last changed (the registry's lastModified, YYYY-MM-DD). */
+  dateModified: string;
+  /** The doctor's review date (YYYY-MM-DD): empty until he has reviewed the page. */
+  reviewedOn: string;
+  /** The page's EXISTING / DOCTOR text about the doctor (for the reviewer node). */
+  physicianDescription: string;
+};
+
+/**
+ * One @graph for an editorial medical page (/breast-cancer-treatment-advancements/): a MedicalWebPage
+ * about the MedicalCondition (audience Patient, speakable; `lastReviewed` and `reviewedBy` only once
+ * the doctor has reviewed it), the Article it carries (headline = the H1, dateModified), the
+ * BreadcrumbList and the MedicalClinic that publishes it (plus the Physician once he is the reviewer).
+ * No FAQPage: the page is not in question-and-answer form.
+ */
+export function articlePageGraph({
+  meta,
+  breadcrumb,
+  about,
+  headline,
+  dateModified,
+  reviewedOn,
+  physicianDescription,
+}: ArticleGraphInput) {
+  const url = meta.canonical;
+  const reviewed = reviewedOn ? { lastReviewed: reviewedOn, reviewedBy: { "@id": org.physicianId } } : {};
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${url}#condition` },
+        mainEntity: { "@id": `${url}#article` },
+        audience: { "@type": "Patient" },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        primaryImageOfPage: abs(meta.ogImage.src),
+        speakable,
+        publisher: { "@id": org.clinicId },
+        ...reviewed,
+      },
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline,
+        description: meta.description,
+        inLanguage: "en-IN",
+        image: abs(meta.ogImage.src),
+        dateModified,
+        about: { "@id": `${url}#condition` },
+        mainEntityOfPage: { "@id": `${url}#webpage` },
+        author: { "@id": org.clinicId },
+        publisher: { "@id": org.clinicId },
+      },
+      { "@type": "MedicalCondition", "@id": `${url}#condition`, name: about },
+      breadcrumbNode(url, breadcrumb),
+      clinicNode(),
+      ...(reviewedOn ? [physicianNode(physicianDescription)] : []),
+    ],
+  };
+}
+
 type FaqGraphInput = {
   meta: PageMeta;
   breadcrumb: readonly { label: string; href: string }[];

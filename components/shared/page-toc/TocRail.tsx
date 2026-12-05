@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
-import { topicIcons } from "@/components/pages/breast-cancer-faq/topic-icons";
-import type { TocActive, TocLabels, TocTopic } from "@/components/pages/breast-cancer-faq/faq-toc/toc-types";
+import { tocIcons } from "@/components/shared/page-toc/toc-icons";
+import type { TocActive, TocLabels, TocTopic } from "@/components/shared/page-toc/toc-types";
 
 type TocRailProps = {
   topics: readonly TocTopic[];
@@ -37,7 +37,7 @@ export function TocRail({ topics, labels, active, progress }: TocRailProps) {
 
         <ol className="space-y-1">
           {topics.map((t) => {
-            const Icon = topicIcons[t.icon];
+            const Icon = tocIcons[t.icon];
             const isActive = active.section === t.id;
             return (
               <li key={t.id}>

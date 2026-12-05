@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { AnswerText } from "@/components/pages/breast-cancer-faq/AnswerText";
 import { HeadingLink } from "@/components/pages/breast-cancer-faq/HeadingLink";
 import { diagrams } from "@/components/pages/breast-cancer-faq/diagrams";
-import "@/components/pages/breast-cancer-faq/diagram-fx.css";
+import "@/components/shared/diagram-fx/diagram-fx.css";
 
 /**
  * One H3 question: the H3 across the top, then the answer text with its diagram beside it from

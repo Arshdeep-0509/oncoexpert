@@ -7,6 +7,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const PAGES = {
   "Breast Cancer FAQ": ["content/pages/breast-cancer-faq.ts"],
+  "Breast Cancer Advancements": ["content/pages/breast-cancer-advancements.ts"],
   "Book Appointment": ["content/pages/book-appointment.ts", "content/pages/book-appointment.seo.ts"],
   "About Us": ["content/pages/about-us.ts", "content/pages/about-us.seo.ts"],
   Colorectal: ["content/pages/colorectal-cancer.ts", "content/pages/colorectal-cancer.seo.ts"],

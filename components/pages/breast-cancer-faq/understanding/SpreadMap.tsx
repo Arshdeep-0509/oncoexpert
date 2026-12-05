@@ -3,8 +3,8 @@ import { HeartPulse } from "lucide-react";
 import { spreadMap, type SpreadOrgan } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
-import "@/components/pages/breast-cancer-faq/diagram-fx.css";
+import { at, diagramCard, fx } from "@/components/shared/diagram-fx/diagram-fx";
+import "@/components/shared/diagram-fx/diagram-fx.css";
 
 /* Geometry on a 300 × 340 box: an abstract, front-view upper body in thin line art. */
 const W = 300;

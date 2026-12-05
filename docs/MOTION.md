@@ -213,9 +213,13 @@ properties and are not listed.
 
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.bfaq-fadeUp` | bfaq-fadeUp (faq.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bfaq-ribbonLine` | bfaq-draw (faq.css) | page load (after the intro) | 2.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfaq-drift` | bfaq-drift (faq.css) | page load (after the intro) | 18s | yes | pause button (48px), off-screen | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-shrink` | bfu-shrink (diagram-fx.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-settle` | bfu-settle (diagram-fx.css) | scrolled into view | 1.8s | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-dock` | bfu-dock (diagram-fx.css) | scrolled into view | 1.3s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-scatter` | bfu-scatter (diagram-fx.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-dim` | bfu-dim (diagram-fx.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-drip` | bfu-drip (diagram-fx.css) | scrolled into view | 1.5s | repeats | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-pop` | bfu-pop (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
@@ -226,9 +230,40 @@ properties and are not listed.
 | `.bfu-stage[data-inview] .bfu-draw` | bfu-draw (diagram-fx.css) | scrolled into view | var(--dur, 0.9s) | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-slide` | bfu-slide (diagram-fx.css) | scrolled into view | 1.6s | no | n/a (runs once) | final state (no animation) |
 | `.bfu-stage[data-inview] .bfu-halo` | bfu-pulse (diagram-fx.css) | scrolled into view | 1.8s | repeats | n/a (runs once) | final state (no animation) |
-| `.bfaq-fadeUp` | bfaq-fadeUp (faq.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
-| `.bfaq-ribbonLine` | bfaq-draw (faq.css) | page load (after the intro) | 2.4s | no | n/a (runs once) | final state (no animation) |
-| `.bfaq-drift` | bfaq-drift (faq.css) | page load (after the intro) | 18s | yes | pause button (48px), off-screen | final state (no animation) |
+
+## Breast Cancer Advancements
+
+| Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.bfu-stage[data-inview] .btd-spin` | btd-spin (diagrams.css) | scrolled into view | var(--dur, 4.4s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-growLeft` | btd-growLeft (diagrams.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-pulse` | btd-pulse (diagrams.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-flow` | btd-flow (diagrams.css) | scrolled into view | var(--dur, 3s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-shrinkX` | btd-shrinkX (diagrams.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-bob` | btd-bob (diagrams.css) | scrolled into view | 1.6s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-glide` | btd-glide (diagrams.css) | scrolled into view | 2.2s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-approach` | btd-approach (diagrams.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.bta-fadeUp` | bta-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bta-pop` | bta-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bta-fade` | bta-fade (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
+| `.bta-wash` | bta-wash (hero.css) | page load (after the intro) | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bta-draw.bta-step` | bta-draw (hero.css) | page load (after the intro) | var(--dur, 0.8s) | no | n/a (runs once) | final state (no animation) |
+| `.bta-hero[data-paused] .bta-step` | none (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.bts-stage[data-inview] .bts-num` | bts-numDraw (section.css) | scrolled into view | 2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-shrink` | bfu-shrink (diagram-fx.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-settle` | bfu-settle (diagram-fx.css) | scrolled into view | 1.8s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dock` | bfu-dock (diagram-fx.css) | scrolled into view | 1.3s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-scatter` | bfu-scatter (diagram-fx.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dim` | bfu-dim (diagram-fx.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-drip` | bfu-drip (diagram-fx.css) | scrolled into view | 1.5s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-pop` | bfu-pop (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-fade` | bfu-fade (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-rise` | bfu-rise (diagram-fx.css) | scrolled into view | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growY` | bfu-growY (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growX` | bfu-growX (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-draw` | bfu-draw (diagram-fx.css) | scrolled into view | var(--dur, 0.9s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-slide` | bfu-slide (diagram-fx.css) | scrolled into view | 1.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-halo` | bfu-pulse (diagram-fx.css) | scrolled into view | 1.8s | repeats | n/a (runs once) | final state (no animation) |
 
 ## Stomach
 

@@ -4,8 +4,8 @@ import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
 import { AppointmentButton } from "@/components/shared/AppointmentButton";
 import { SignIcon } from "@/components/pages/breast-cancer-faq/understanding/SignIcon";
-import { at, diagramCard, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
-import "@/components/pages/breast-cancer-faq/diagram-fx.css";
+import { at, diagramCard, fx } from "@/components/shared/diagram-fx/diagram-fx";
+import "@/components/shared/diagram-fx/diagram-fx.css";
 
 const heading = "text-[11px] font-semibold tracking-[0.14em] text-muted uppercase";
 

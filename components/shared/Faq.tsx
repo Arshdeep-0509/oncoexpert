@@ -33,8 +33,8 @@ type FaqProps = {
   locations: readonly Location[];
   /** Emit FAQPage JSON-LD here. false when the page puts the FAQPage in its own @graph (Home). */
   structuredData?: boolean;
-  /** A link under the cards to a page with more questions (`cta`: its data-cta label). Breast only. */
-  moreLink?: Cta & { cta: string };
+  /** Links under the cards to pages that go further (`cta`: each one's data-cta label). Breast only. */
+  moreLinks?: readonly (Cta & { cta: string })[];
 };
 
 const icons: Record<FaqIcon, LucideIcon> = {
@@ -75,7 +75,7 @@ export function Faq({
   items,
   locations,
   structuredData = true,
-  moreLink,
+  moreLinks,
 }: FaqProps) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -184,20 +184,23 @@ export function Faq({
         </Reveal>
       </div>
 
-      {moreLink ? (
-        <Reveal className="mt-5 flex justify-center md:mt-7">
-          <Link
-            href={moreLink.href}
-            data-cta={moreLink.cta}
-            className="group/link inline-flex min-h-12 items-center gap-2 rounded-pill border border-accent/30 bg-surface px-6 font-semibold text-accent shadow-soft-sm transition-[background-color,color,border-color,box-shadow] duration-300 ease-out-expo hover:border-accent hover:bg-accent hover:text-white hover:shadow-soft"
-          >
-            {moreLink.label}
-            <ArrowRight
-              className="size-4 transition-transform duration-300 group-hover/link:translate-x-1"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </Link>
+      {moreLinks?.length ? (
+        <Reveal className="mt-5 flex flex-col items-center justify-center gap-3 md:mt-7 md:flex-row md:flex-wrap">
+          {moreLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              data-cta={l.cta}
+              className="group/link inline-flex min-h-12 items-center gap-2 rounded-pill border border-accent/30 bg-surface px-6 text-center font-semibold text-accent shadow-soft-sm transition-[background-color,color,border-color,box-shadow] duration-300 ease-out-expo hover:border-accent hover:bg-accent hover:text-white hover:shadow-soft"
+            >
+              {l.label}
+              <ArrowRight
+                className="size-4 shrink-0 transition-transform duration-300 group-hover/link:translate-x-1"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
         </Reveal>
       ) : null}
     </Section>

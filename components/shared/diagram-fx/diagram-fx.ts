@@ -20,6 +20,8 @@ export const fx = {
   dock: "bfu-dock",
   /** Fades from full to its resting opacity (a signal dying away). */
   dim: "bfu-dim",
+  /** Drifts to (--tx, --ty) and fades to --to (a receptor breaking into fragments). */
+  scatter: "bfu-scatter",
   /** A drop falling a few times, then still. */
   drip: "bfu-drip",
 } as const;

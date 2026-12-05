@@ -12,7 +12,7 @@ import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { treatmentIcons } from "@/components/pages/breast-cancer/treatment-icons";
 import { HeadingLink } from "@/components/pages/breast-cancer-faq/HeadingLink";
 import { TumorBoard } from "@/components/pages/breast-cancer-faq/oncoxpert/TumorBoard";
-import { at, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 const optionIcons: Record<OncoxpertOptionIcon, LucideIcon> = {
   ...treatmentIcons,

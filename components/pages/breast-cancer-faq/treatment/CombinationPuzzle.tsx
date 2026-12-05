@@ -4,7 +4,7 @@ import * as React from "react";
 import { combinationPuzzle, type PuzzleMode } from "@/content/pages/breast-cancer-faq";
 import { cn, focusRing } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /*
  * The four pieces around "Surgery": where each sits in the 3 × 3 grid, where it clicks in from,

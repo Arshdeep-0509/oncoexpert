@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
 import { CellStrip } from "@/components/pages/breast-cancer-faq/understanding/CellStrip";
 import { RiskNodes } from "@/components/pages/breast-cancer-faq/understanding/RiskNodes";
-import { diagramCard, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
-import "@/components/pages/breast-cancer-faq/diagram-fx.css";
+import { diagramCard, fx } from "@/components/shared/diagram-fx/diagram-fx";
+import "@/components/shared/diagram-fx/diagram-fx.css";
 
 /**
  * Q1 "Risk factor orbit": the cell-division strip, then the six risk factors around a breast cell

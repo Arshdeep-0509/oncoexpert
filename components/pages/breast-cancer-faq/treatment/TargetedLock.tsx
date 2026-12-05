@@ -2,7 +2,7 @@ import type * as React from "react";
 import { targetedLock } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /* Scene on 320 × 220: the cancer cell on the right, two healthy cells on the left. */
 const W = 320;

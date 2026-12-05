@@ -2,7 +2,7 @@ import { User } from "lucide-react";
 import { oncoxpertSection } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /** Node i on a circle of radius R (% of the square box), starting top-left, clockwise. */
 const R = 36;

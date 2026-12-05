@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Counter } from "@/components/ui/Counter";
 import { InView } from "@/components/ui/InView";
 import { AppointmentButton } from "@/components/shared/AppointmentButton";
-import { at, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /**
  * Q12 "Cost explorer": the factors that shape the cost (chips staggering in), the four indicative

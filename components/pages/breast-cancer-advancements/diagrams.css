@@ -1,0 +1,158 @@
+/* ==================================================================
+   /breast-cancer-treatment-advancements/: motions only these diagrams use (the common entrances
+   are the shared components/shared/diagram-fx, prefix `bfu-`). Prefix `btd-`.
+   - All play once, keyed off the shared InView stage (.bfu-stage[data-inview]); none loops forever.
+   - Default styles are the final state; start states and motion sit in no-preference.
+   - Transform and opacity only.
+   ================================================================== */
+
+/* Cell-cycle marker and gear: resting where they stopped (set by --rest) */
+.btd-spin {
+  transform-box: view-box;
+  transform-origin: var(--origin, 50% 50%);
+  transform: rotate(var(--rest, 0deg));
+}
+/* A band anchored right that grows leftwards to its full width */
+.btd-growLeft {
+  transform-origin: right;
+}
+/* A dot running down a segment a few times, then gone */
+.btd-pulse {
+  opacity: 0;
+}
+/* A bar anchored left that has shrunk to --to of its width */
+.btd-shrinkX {
+  transform-origin: left;
+  transform: scaleX(var(--to, 0.4));
+}
+/* Something that has moved by (--tx, --ty) and stays there */
+.btd-approach {
+  translate: var(--tx, 0px) var(--ty, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bfu-stage .btd-spin {
+    transform: rotate(var(--from, 0deg));
+  }
+  .bfu-stage .btd-growLeft {
+    transform: scaleX(var(--from-scale, 0.5));
+  }
+  .bfu-stage .btd-shrinkX {
+    transform: scaleX(1);
+  }
+  .bfu-stage .btd-approach {
+    translate: 0 0;
+  }
+
+  /* Steady at first, then braked to a stop */
+  .bfu-stage[data-inview] .btd-spin {
+    animation: btd-spin var(--dur, 4.4s) linear var(--d, 0s) both;
+  }
+  .bfu-stage[data-inview] .btd-growLeft {
+    animation: btd-growLeft 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+  }
+  .bfu-stage[data-inview] .btd-pulse {
+    animation: btd-pulse 1.1s ease-in var(--d, 0s) var(--n, 3) both;
+  }
+  /* Drifting along a few times (the blood flow), then still */
+  .bfu-stage[data-inview] .btd-flow {
+    animation: btd-flow var(--dur, 3s) linear var(--d, 0s) var(--n, 4) both;
+  }
+  .bfu-stage[data-inview] .btd-shrinkX {
+    animation: btd-shrinkX 1.4s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) both;
+  }
+  /* Explore-card minis: three runs in view, then loop only while their card is hovered or focused */
+  .bfu-stage[data-inview] .btd-bob {
+    animation: btd-bob 1.6s ease-in-out var(--d, 0s) 3 both;
+  }
+  .bfu-stage[data-inview] .btd-glide {
+    animation: btd-glide 2.2s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0s) 3 both;
+  }
+  .btd-card:is(:hover, :focus-visible) :is(.btd-bob, .btd-glide, .bfu-drip) {
+    animation-iteration-count: infinite;
+  }
+  .bfu-stage[data-inview] .btd-approach {
+    animation: btd-approach 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+  }
+}
+
+@keyframes btd-spin {
+  from {
+    transform: rotate(var(--from, 0deg));
+  }
+  55% {
+    transform: rotate(var(--mid, 0deg));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  to {
+    transform: rotate(var(--rest, 0deg));
+  }
+}
+@keyframes btd-growLeft {
+  from {
+    transform: scaleX(var(--from-scale, 0.5));
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes btd-pulse {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 var(--run, 24px);
+  }
+}
+@keyframes btd-approach {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: var(--tx, 0px) var(--ty, 0px);
+  }
+}
+@keyframes btd-flow {
+  from {
+    translate: calc(-1 * var(--run, 40px)) 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes btd-shrinkX {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(var(--to, 0.4));
+  }
+}
+@keyframes btd-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes btd-glide {
+  0% {
+    translate: -14px 0;
+    opacity: 0.4;
+  }
+  55%,
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}

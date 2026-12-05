@@ -254,6 +254,8 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 | breast-cancer-faq.ts | cta | EXISTING (the "Book Consultation" button of the breast page's #why-… | breast-faq:oncoxpert:book |
 | breast-cancer-faq.ts | board | NEW. PENDING DOCTOR: approve. (Screen-reader labels) | The tumor board around each patient |
 | breast-cancer-faq.ts | options | NEW. PENDING DOCTOR: approve. (Screen-reader labels) | Treatment options |
+| breast-cancer-faq.ts | label | NEW. PENDING DOCTOR: approve. (At the end of #treatment-options: th… | Latest advancements in breast cancer treatment |
+| breast-cancer-faq.ts | cta | NEW. PENDING DOCTOR: approve. (At the end of #treatment-options: th… | breast-faq:treatment-options:advancements |
 
 ### NEW lines
 
@@ -415,10 +417,461 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 - ${BREAST}#surgery
 - The tumor board around each patient
 - Treatment options
+- Latest advancements in breast cancer treatment
+- breast-faq:treatment-options:advancements
 
 ### PENDING DOCTOR
 
 - (breast-cancer-faq.ts) final copy for this section. The client has not written it yet (they asked the doctor). Until then it holds ONLY sentences that already exist, word for word, as EXISTING or DOCTOR text on the breast page (imported from content/pages/breast-cancer.ts, never retyped), plus four NEW sub-headings. Set to false to hide the section (and its TOC entry and chip).
+
+## Breast Cancer Advancements
+
+### Every text block
+
+| File | Key | SOURCE | Text |
+| --- | --- | --- | --- |
+| breast-cancer-advancements.ts |  | NEW (page name in the booking form's hidden "page" field and analyt… | Breast Cancer Treatment Advancements |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. (The brief gives no SEO title.) | Latest Advancements in Breast Cancer Treatment \| OncoXpert |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | Explore the latest breast cancer advancements: antibody-drug conjugates, oral SERDs, CDK4/6 inhibitors, immunotherapy, ctDNA liquid biopsies & gentler surgery. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | her2-spectrum |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | trop2-targets |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | esr1-resistance |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | cdk46-expansion |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | insight block |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (159 characters: the suggested 171-ch… | In clinical trials |
+| breast-cancer-advancements.ts | h1 | CLIENT (render exactly) | What are the latest advancements in breast cancer treatment options? |
+| breast-cancer-advancements.ts | emphasis | CLIENT (render exactly; the emphasised part of the H1 above, not ne… | latest advancements |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly) | Breast cancer treatment has shifted rapidly from broad, one-size-fits-all chemotherapy toward hyper-targeted therapies tailored to a tumor's exact molecular and… |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Visible breadcrumb; the last item is… | Breast Cancer |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Visible breadcrumb; the last item is… | Latest Advancements |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Chip labels from the intro's second … | Antibody-drug conjugates |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Chip labels from the intro's second … | Oral hormone therapies |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Chip labels from the intro's second … | Immunotherapy |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (Chip labels from the intro's second … | De-escalated surgical approaches |
+| breast-cancer-advancements.ts | subtype | NEW. PENDING DOCTOR: approve. (Words around the computed counts: "5… | subtype compared |
+| breast-cancer-advancements.ts | subtypes | NEW. PENDING DOCTOR: approve. (Words around the computed counts: "5… | subtypes compared |
+| breast-cancer-advancements.ts | chips | NEW. PENDING DOCTOR: approve. (Screen-reader / control labels) | Jump to a breakthrough |
+| breast-cancer-advancements.ts | pause | NEW. PENDING DOCTOR: approve. (Screen-reader / control labels) | Pause animation |
+| breast-cancer-advancements.ts | play | NEW. PENDING DOCTOR: approve. (Screen-reader / control labels) | Play animation |
+| breast-cancer-advancements.ts | before | NEW. PENDING DOCTOR: approve. (Labels in the CLIENT intro's own words) | One-size-fits-all chemotherapy |
+| breast-cancer-advancements.ts | after | NEW. PENDING DOCTOR: approve. (Labels in the CLIENT intro's own words) | Hyper-targeted therapies |
+| breast-cancer-advancements.ts | afterNote | NEW. PENDING DOCTOR: approve. (Labels in the CLIENT intro's own words) | tailored to a tumor's exact molecular and genetic profile |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. (Text alternative for the drawing) | The shift in breast cancer treatment |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (Text alternative for the drawing) | Before: one-size-fits-all chemotherapy, where every cell is treated alike. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. (Text alternative for the drawing) | After: hyper-targeted therapies, where tumors are grouped by their molecular and genetic profile and each group is reached by its own precise treatment. |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly: the five section titles) | Antibody-Drug Conjugates (ADCs) |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly: the five section titles) | Next-Generation Oral Hormone Therapies (SERDs) |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly: the five section titles) | Targeted Pathway Inhibitors & CDK4/6 Expansion |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly: the five section titles) | Immunotherapy & Cancer Vaccines |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly: the five section titles) | Liquid Biopsies (ctDNA) & Treatment De-escalation |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. (Labels for the table and the links) | Key advancements by breast cancer subtype |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. (Labels for the table and the links) | Explore further |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. (Table of contents labels) | On this page |
+| breast-cancer-advancements.ts | nav | NEW. PENDING DOCTOR: approve. (Table of contents labels) | Sections on this page |
+| breast-cancer-advancements.ts | open | NEW. PENDING DOCTOR: approve. (Table of contents labels) | Open the list of sections |
+| breast-cancer-advancements.ts | start | NEW. PENDING DOCTOR: approve. (Table of contents labels) | Choose a section |
+| breast-cancer-advancements.ts | id | CLIENT (render exactly) | her2-low-ultralow |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly) | HER2-Ultralow |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; the drug name is set as a pill, its words u… | Historically, patients were classified strictly as HER2-positive or HER2-negative. Drugs like |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; the drug name is set as a pill, its words u… | trastuzumab deruxtecan (Enhertu) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; the drug name is set as a pill, its words u… | have proven highly effective for patients with very low levels of HER2 expression, fundamentally changing how pathologists classify and treat what was previousl… |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; the drug name is set as a pill, its words u… | her2-spectrum |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | TROP2-Targeted ADCs |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | Medications such as |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug names as pills) | sacituzumab govitecan (Trodelvy) |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug names as pills) | datopotamab deruxtecan |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | target the TROP2 protein, offering new options for both triple-negative breast cancer (TNBC) and hormone receptor-positive (HR+) cancers that have stopped respo… |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | trop2-targets |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; "ESR1" in italics) | For HR-positive, HER2-negative breast cancer—the most common subtype—tumors frequently develop mutations in the |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; "ESR1" in italics) | gene, making them resistant to standard hormone blockers like aromatase inhibitors. |
+| breast-cancer-advancements.ts | leadDiagram | CLIENT (render exactly; "ESR1" in italics) | esr1-resistance |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Oral SERDs (Selective Estrogen Receptor Degraders) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | Previously, the only approved SERD ( |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | ) required painful monthly intramuscular injections. Newer oral options like |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug names as pills) | elacestrant (Orserdu) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | and emerging agents (such as |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | ) bind to and degrade mutated estrogen receptors, allowing patients to take a daily pill rather than switching immediately to IV chemotherapy. |
+| breast-cancer-advancements.ts | lead | CLIENT (render exactly; drug names as pills) | How an ADC works |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | How an ADC works |
+| breast-cancer-advancements.ts | payload | NEW. PENDING DOCTOR: approve. | Chemotherapy payload |
+| breast-cancer-advancements.ts | healthy | NEW. PENDING DOCTOR: approve. | Healthy cell |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Seeks the target protein |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Binds the cancer cell |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Delivers the payload inside |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Spares most healthy tissue |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | An antibody carrying a chemotherapy payload travels among the cells and seeks out a target protein. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | It passes the healthy cells and binds the target protein on a cancer cell. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The cancer cell draws it inside, and the payload is released there. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The cancer cell is destroyed while most healthy tissue is spared. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The HER2 spectrum |
+| breast-cancer-advancements.ts | historically | NEW. PENDING DOCTOR: approve. | Historically |
+| breast-cancer-advancements.ts | positive | NEW. PENDING DOCTOR: approve. | HER2-positive |
+| breast-cancer-advancements.ts | negative | NEW. PENDING DOCTOR: approve. | HER2-negative |
+| breast-cancer-advancements.ts | ultralow | NEW. PENDING DOCTOR: approve. | HER2-ultralow |
+| breast-cancer-advancements.ts | drug | NEW. PENDING DOCTOR: approve. | trastuzumab deruxtecan (Enhertu) |
+| breast-cancer-advancements.ts | previously | NEW. PENDING DOCTOR: approve. | Previously labeled HER2-negative |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Historically, two groups only: HER2-positive or HER2-negative. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Now a continuous spectrum: what was previously labeled HER2-negative includes HER2-low and HER2-ultralow, with fewer and fewer HER2 receptors on the cells. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Trastuzumab deruxtecan (Enhertu) is used across the HER2-low and HER2-ultralow zones. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | One target, two subtypes |
+| breast-cancer-advancements.ts | target | NEW. PENDING DOCTOR: approve. | TROP2 protein |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | sacituzumab govitecan (Trodelvy) |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | datopotamab deruxtecan |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Triple-negative (TNBC) |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | HR+ — stopped responding to endocrine therapy |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Sacituzumab govitecan (Trodelvy) and datopotamab deruxtecan both target the TROP2 protein. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | This offers new options for triple-negative breast cancer (TNBC). |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | And for hormone receptor-positive (HR+) cancers that have stopped responding to endocrine therapy. |
+| breast-cancer-advancements.ts | lead | NEW. PENDING DOCTOR: approve. | How resistance develops |
+| breast-cancer-advancements.ts | badge | NEW. PENDING DOCTOR: approve. | HR+/HER2- · most common subtype |
+| breast-cancer-advancements.ts | ai | NEW. PENDING DOCTOR: approve. | Aromatase inhibitor |
+| breast-cancer-advancements.ts | receptor | NEW. PENDING DOCTOR: approve. | Estrogen receptor |
+| breast-cancer-advancements.ts | quiet | NEW. PENDING DOCTOR: approve. | Less estrogen: the receptor goes quiet |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | mutation: the receptor switches itself on |
+| breast-cancer-advancements.ts | resistant | NEW. PENDING DOCTOR: approve. | Resistant to standard hormone blockers |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | In HR+/HER2- breast cancer, the most common subtype, the estrogen receptor drives growth. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | An aromatase inhibitor lowers the estrogen supply, and the receptor goes quiet. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | mutation changes the receptor's shape, so it switches itself on even with no estrogen and the growth signal returns. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The tumor is then resistant to standard hormone blockers. |
+| breast-cancer-advancements.ts | route | NEW. PENDING DOCTOR: approve. | monthly intramuscular injections |
+| breast-cancer-advancements.ts | drug | NEW. PENDING DOCTOR: approve. | elacestrant (Orserdu) |
+| breast-cancer-advancements.ts | emerging | NEW. PENDING DOCTOR: approve. | Emerging: camizestrant · imlunestrant |
+| breast-cancer-advancements.ts | instead | NEW. PENDING DOCTOR: approve. | rather than switching immediately to IV chemotherapy |
+| breast-cancer-advancements.ts | monthly | NEW. PENDING DOCTOR: approve. | One injection a month |
+| breast-cancer-advancements.ts | daily | NEW. PENDING DOCTOR: approve. | One pill a day |
+| breast-cancer-advancements.ts | 2 | NEW. PENDING DOCTOR: approve. | Bind and degrade |
+| breast-cancer-advancements.ts | receptor | NEW. PENDING DOCTOR: approve. | Mutated estrogen receptor |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | An oral SERD binds to the mutated estrogen receptor. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The receptor is degraded: it breaks apart and is cleared away. |
+| breast-cancer-advancements.ts | id | NEW. PENDING DOCTOR: approve. | cdk46-early-stage |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | CDK4/6 Inhibitors in Early-Stage Disease |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug names as pills) | abemaciclib (Verzenio) |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug names as pills) | ribociclib (Kisqali) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | —long established in metastatic care—are now approved as adjuvant (post-surgery) therapies for high-risk, early-stage HR+/HER2- breast cancer to significantly l… |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug names as pills) | cdk46-expansion |
+| breast-cancer-advancements.ts | id | CLIENT (render exactly; drug names as pills) | pi3k-akt-mtor |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | PI3K/AKT/mTOR Pathway Drugs |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; gene names in italics, drug names as pills) | For tumors carrying |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; gene names in italics, drug names as pills) | alterations, targeted therapies like |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; gene names in italics, drug names as pills) | capivasertib (Truqap) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; gene names in italics, drug names as pills) | block the signaling pathways that drive tumor survival and endocrine resistance. |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Checkpoint Inhibitors in Early TNBC |
+| breast-cancer-advancements.ts | drug | CLIENT (render exactly; drug name as a pill) | pembrolizumab (Keytruda) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; drug name as a pill) | with chemotherapy before and after surgery has become a standard of care for high-risk, early-stage triple-negative breast cancer, substantially improving patho… |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Personalized mRNA & Peptide Vaccines |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly) | Clinical trials are actively testing personalized neoantigen vaccines (similar to mRNA platforms) designed to train a patient's immune system to recognize and d… |
+| breast-cancer-advancements.ts | status | NEW. PENDING DOCTOR: approve. (So nobody reads this as an available… | In clinical trials |
+| breast-cancer-advancements.ts | 1 | NEW. PENDING DOCTOR: approve. (So nobody reads this as an available… | Putting the brakes on division |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Putting the brakes on division |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | abemaciclib (Verzenio) |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | ribociclib (Kisqali) |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A cell divides by going round a cycle: G1, S, G2 and M. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | CDK4/6 drives the step from G1 into S. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Abemaciclib (Verzenio) and ribociclib (Kisqali) act as a brake on CDK4/6, and the cycle slows to a stop. |
+| breast-cancer-advancements.ts | 2 | NEW. PENDING DOCTOR: approve. | Moving earlier |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Moving earlier |
+| breast-cancer-advancements.ts | established | NEW. PENDING DOCTOR: approve. | long established in metastatic care |
+| breast-cancer-advancements.ts | adjuvant | NEW. PENDING DOCTOR: approve. | after surgery (adjuvant) |
+| breast-cancer-advancements.ts | who | NEW. PENDING DOCTOR: approve. | high-risk, early-stage HR+/HER2- |
+| breast-cancer-advancements.ts | outcome | NEW. PENDING DOCTOR: approve. | Lower recurrence rates |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Abemaciclib (Verzenio) and ribociclib (Kisqali) were long established in metastatic care. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | They are now also approved after surgery (adjuvant) for high-risk, early-stage HR+/HER2- breast cancer. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The aim: lower recurrence rates. |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Cutting the signal chain |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Tumor survival |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Endocrine resistance |
+| breast-cancer-advancements.ts | akt | NEW. PENDING DOCTOR: approve. | capivasertib (Truqap) |
+| breast-cancer-advancements.ts | pathway | NEW. PENDING DOCTOR: approve. | Block the pathway |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | PI3K, AKT and mTOR pass a signal down the chain that drives tumor survival and endocrine resistance. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Tumors can carry |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | alterations that switch this signal on. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Targeted therapies such as inavolisib and capivasertib (Truqap) block the pathway, and the signal stops. |
+| breast-cancer-advancements.ts | 1 | NEW. PENDING DOCTOR: approve. | Releasing the brake on immunity |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Releasing the brake on immunity |
+| breast-cancer-advancements.ts | drug | NEW. PENDING DOCTOR: approve. | pembrolizumab (Keytruda) |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A T cell meets a cancer cell, but a checkpoint 'handshake' between them stops it, like a lock. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Pembrolizumab (Keytruda) slips between them and opens the lock. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The T cell can attack, and the cancer cell fades. |
+| breast-cancer-advancements.ts | 2 | NEW. PENDING DOCTOR: approve. | Before and after surgery |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Before and after surgery |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. | Before surgery |
+| breast-cancer-advancements.ts | body | NEW. PENDING DOCTOR: approve. | pembrolizumab + chemotherapy |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. | After surgery |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Pathologic complete response ↑ |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Event-free survival ↑ |
+| breast-cancer-advancements.ts | tag | NEW. PENDING DOCTOR: approve. | Standard of care · high-risk early-stage TNBC |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Training the immune system |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Training the immune system |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Personalized neoantigen vaccine |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Train the immune system |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Find residual cells after surgery |
+| breast-cancer-advancements.ts | residual | NEW. PENDING DOCTOR: approve. | microscopic residual cancer cells |
+| breast-cancer-advancements.ts | aim | NEW. PENDING DOCTOR: approve. | Aim: prevent relapse in high-risk subtypes |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A personalized neoantigen vaccine is made from the tumor's own markers, unique to each patient. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | It trains the patient's immune cells to recognize that pattern. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | After surgery, the trained cells find and destroy microscopic residual cancer cells. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The aim is to prevent relapse in high-risk subtypes. These vaccines are still in clinical trials. |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Circulating Tumor DNA (ctDNA) |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly) | Ultra-sensitive blood tests now detect microscopic fragments of tumor DNA shed into the bloodstream months or years before a recurrence appears on a scan. Oncol… |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Less Invasive Surgery & Radiation |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly) | Advances in neoadjuvant (pre-surgery) systemic therapy allow many tumors to shrink completely before an operation. Consequently, fewer patients require full axi… |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. | How we approach breast surgery |
+| breast-cancer-advancements.ts | cta | NEW. PENDING DOCTOR: approve. | breast-adv:deescalation:surgery |
+| breast-cancer-advancements.ts | 1 | NEW. PENDING DOCTOR: approve. | DNA in the bloodstream |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | DNA in the bloodstream |
+| breast-cancer-advancements.ts | shed | NEW. PENDING DOCTOR: approve. | Tumor DNA shed into the bloodstream |
+| breast-cancer-advancements.ts | test | NEW. PENDING DOCTOR: approve. | Ultra-sensitive blood test |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A tumor sheds microscopic fragments of its DNA into the bloodstream. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | An ultra-sensitive blood test draws a sample and detects those fragments. |
+| breast-cancer-advancements.ts | 2 | NEW. PENDING DOCTOR: approve. | Earlier warning |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Earlier warning |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | ctDNA blood test |
+| breast-cancer-advancements.ts | gap | NEW. PENDING DOCTOR: approve. | months or years earlier |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A ctDNA blood test can show a signal early. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | A scan shows the recurrence much later. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | The blood test can detect it months or years earlier. |
+| breast-cancer-advancements.ts | 3 | NEW. PENDING DOCTOR: approve. | Guiding decisions |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Guiding decisions |
+| breast-cancer-advancements.ts | monitor | NEW. PENDING DOCTOR: approve. | Monitor treatment response in real time |
+| breast-cancer-advancements.ts | up | NEW. PENDING DOCTOR: approve. | Needs intensified therapy |
+| breast-cancer-advancements.ts | down | NEW. PENDING DOCTOR: approve. | Can safely avoid extra chemo |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | ctDNA lets oncologists monitor treatment response in real time. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | It helps identify who needs intensified therapy, |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | and who can safely avoid extra chemo. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Doing less, safely |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Doing less, safely |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Neoadjuvant therapy |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Fewer full axillary dissections |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Radiation schedules |
+| breast-cancer-advancements.ts | lymphedema | NEW. PENDING DOCTOR: approve. | Lower lymphedema risk |
+| breast-cancer-advancements.ts | long | NEW. PENDING DOCTOR: approve. | Longer schedule |
+| breast-cancer-advancements.ts | short | NEW. PENDING DOCTOR: approve. | Shorter, hypofractionated |
+| breast-cancer-advancements.ts | omitted | NEW. PENDING DOCTOR: approve. | Omitted in select low-risk, older patients |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Neoadjuvant (pre-surgery) systemic therapy can shrink many tumors completely before the operation. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | So fewer patients need a full axillary lymph node dissection, which lowers the risk of lymphedema. |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | Radiation schedules are shorter (hypofractionated), or radiation is omitted in select low-risk, older patients. |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly: the column headers) | Key Recent Advancements |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | Adjuvant CDK4/6 inhibitors (ribociclib, abemaciclib) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | oral SERDs for |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | AKT/PI3K inhibitors (capivasertib, inavolisib) |
+| breast-cancer-advancements.ts | label | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | HER2-Positive & HER2-Low |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | Trastuzumab deruxtecan (Enhertu) expanding into HER2-low/ultralow and earlier lines of therapy |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | tucatinib combinations for brain metastases |
+| breast-cancer-advancements.ts | label | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | Triple-Negative (TNBC) |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | Perioperative pembrolizumab immunotherapy |
+| breast-cancer-advancements.ts | text | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | TROP2-directed ADCs (sacituzumab govitecan) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly; "ESR1" and "BRCA" in italics). `href`, `pat… | PARP inhibitors for |
+| breast-cancer-advancements.ts | tabs | NEW. PENDING DOCTOR: approve. (The explorer's labels) | Breast cancer subtypes |
+| breast-cancer-advancements.ts | read | NEW. PENDING DOCTOR: approve. (The explorer's labels) | Read the section |
+| breast-cancer-advancements.ts | caption | NEW. PENDING DOCTOR: approve. (The explorer's labels) | Key recent advancements by breast cancer subtype |
+| breast-cancer-advancements.ts | hr | NEW. PENDING DOCTOR: approve. (The explorer's labels) | Hormone receptors on the cell |
+| breast-cancer-advancements.ts | her2 | NEW. PENDING DOCTOR: approve. (The explorer's labels) | HER2 receptors on the cell |
+| breast-cancer-advancements.ts | none | NEW. PENDING DOCTOR: approve. (The explorer's labels) | No hormone or HER2 receptors |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Compare treatments by breast cancer subtype |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly) | Break down the standard and emerging treatments specifically for HR-positive, HER2-positive, and triple-negative breast cancer. |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Explain how liquid biopsies (ctDNA) work |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly) | How do circulating tumor DNA (ctDNA) liquid biopsies work in breast cancer monitoring, and are they widely available? |
+| breast-cancer-advancements.ts | title | CLIENT (render exactly) | Learn about antibody-drug conjugates (ADCs) |
+| breast-cancer-advancements.ts |  | CLIENT (render exactly) | Explain how antibody-drug conjugates like Enhertu work and what side effects patients should watch for. |
+| breast-cancer-advancements.ts | label | NEW. PENDING DOCTOR: approve. (A quiet link under the cards to the … | More breast cancer questions, answered |
+| breast-cancer-advancements.ts | cta | NEW. PENDING DOCTOR: approve. (A quiet link under the cards to the … | breast-adv:explore:faq |
+| breast-cancer-advancements.ts | title | NEW. PENDING DOCTOR: approve. | Is a newer treatment right for you? |
+| breast-cancer-advancements.ts | service | EXISTING (the breast page's lead-surgeon button label); NEW: servic… | Consultation |
+| breast-cancer-advancements.ts | note | EXISTING (the breast page's lead-surgeon button label); NEW: servic… | Advanced treatment options |
+| breast-cancer-advancements.ts | cta | EXISTING (the breast page's lead-surgeon button label); NEW: servic… | breast-adv:consult:book |
+| breast-cancer-advancements.ts |  | NEW. PENDING DOCTOR: approve. | This page is for general information and does not replace medical advice. Suitability and availability of these treatments in India vary; your oncologist will a… |
+| breast-cancer-advancements.ts | lastReviewed | NEW. PENDING DOCTOR: approve. (Shown only once reviewedOn is set) | Last reviewed |
+
+### NEW lines
+
+- Breast Cancer Treatment Advancements
+- Latest Advancements in Breast Cancer Treatment \| OncoXpert
+- Explore the latest breast cancer advancements: antibody-drug conjugates, oral SERDs, CDK4/6 inhibitors, immunotherapy, ctDNA liquid biopsies & gentler surgery.
+- her2-spectrum
+- trop2-targets
+- esr1-resistance
+- cdk46-expansion
+- insight block
+- In clinical trials
+- Breast Cancer
+- Latest Advancements
+- Antibody-drug conjugates
+- Oral hormone therapies
+- Immunotherapy
+- De-escalated surgical approaches
+- subtype compared
+- subtypes compared
+- Jump to a breakthrough
+- Pause animation
+- Play animation
+- One-size-fits-all chemotherapy
+- Hyper-targeted therapies
+- tailored to a tumor's exact molecular and genetic profile
+- The shift in breast cancer treatment
+- Before: one-size-fits-all chemotherapy, where every cell is treated alike.
+- After: hyper-targeted therapies, where tumors are grouped by their molecular and genetic profile and each group is reached by its own precise treatment.
+- Key advancements by breast cancer subtype
+- Explore further
+- On this page
+- Sections on this page
+- Open the list of sections
+- Choose a section
+- How an ADC works
+- Chemotherapy payload
+- Healthy cell
+- Seeks the target protein
+- Binds the cancer cell
+- Delivers the payload inside
+- Spares most healthy tissue
+- An antibody carrying a chemotherapy payload travels among the cells and seeks out a target protein.
+- It passes the healthy cells and binds the target protein on a cancer cell.
+- The cancer cell draws it inside, and the payload is released there.
+- The cancer cell is destroyed while most healthy tissue is spared.
+- The HER2 spectrum
+- Historically
+- HER2-positive
+- HER2-negative
+- HER2-ultralow
+- trastuzumab deruxtecan (Enhertu)
+- Previously labeled HER2-negative
+- Historically, two groups only: HER2-positive or HER2-negative.
+- Now a continuous spectrum: what was previously labeled HER2-negative includes HER2-low and HER2-ultralow, with fewer and fewer HER2 receptors on the cells.
+- Trastuzumab deruxtecan (Enhertu) is used across the HER2-low and HER2-ultralow zones.
+- One target, two subtypes
+- TROP2 protein
+- sacituzumab govitecan (Trodelvy)
+- datopotamab deruxtecan
+- Triple-negative (TNBC)
+- HR+ — stopped responding to endocrine therapy
+- Sacituzumab govitecan (Trodelvy) and datopotamab deruxtecan both target the TROP2 protein.
+- This offers new options for triple-negative breast cancer (TNBC).
+- And for hormone receptor-positive (HR+) cancers that have stopped responding to endocrine therapy.
+- How resistance develops
+- HR+/HER2- · most common subtype
+- Aromatase inhibitor
+- Estrogen receptor
+- Less estrogen: the receptor goes quiet
+- mutation: the receptor switches itself on
+- Resistant to standard hormone blockers
+- In HR+/HER2- breast cancer, the most common subtype, the estrogen receptor drives growth.
+- An aromatase inhibitor lowers the estrogen supply, and the receptor goes quiet.
+- mutation changes the receptor's shape, so it switches itself on even with no estrogen and the growth signal returns.
+- The tumor is then resistant to standard hormone blockers.
+- monthly intramuscular injections
+- elacestrant (Orserdu)
+- Emerging: camizestrant · imlunestrant
+- rather than switching immediately to IV chemotherapy
+- One injection a month
+- One pill a day
+- Bind and degrade
+- Mutated estrogen receptor
+- An oral SERD binds to the mutated estrogen receptor.
+- The receptor is degraded: it breaks apart and is cleared away.
+- cdk46-early-stage
+- In clinical trials
+- Putting the brakes on division
+- Putting the brakes on division
+- abemaciclib (Verzenio)
+- ribociclib (Kisqali)
+- A cell divides by going round a cycle: G1, S, G2 and M.
+- CDK4/6 drives the step from G1 into S.
+- Abemaciclib (Verzenio) and ribociclib (Kisqali) act as a brake on CDK4/6, and the cycle slows to a stop.
+- Moving earlier
+- Moving earlier
+- long established in metastatic care
+- after surgery (adjuvant)
+- high-risk, early-stage HR+/HER2-
+- Lower recurrence rates
+- Abemaciclib (Verzenio) and ribociclib (Kisqali) were long established in metastatic care.
+- They are now also approved after surgery (adjuvant) for high-risk, early-stage HR+/HER2- breast cancer.
+- The aim: lower recurrence rates.
+- Cutting the signal chain
+- Tumor survival
+- Endocrine resistance
+- capivasertib (Truqap)
+- Block the pathway
+- PI3K, AKT and mTOR pass a signal down the chain that drives tumor survival and endocrine resistance.
+- Tumors can carry
+- alterations that switch this signal on.
+- Targeted therapies such as inavolisib and capivasertib (Truqap) block the pathway, and the signal stops.
+- Releasing the brake on immunity
+- Releasing the brake on immunity
+- pembrolizumab (Keytruda)
+- A T cell meets a cancer cell, but a checkpoint 'handshake' between them stops it, like a lock.
+- Pembrolizumab (Keytruda) slips between them and opens the lock.
+- The T cell can attack, and the cancer cell fades.
+- Before and after surgery
+- Before and after surgery
+- Before surgery
+- pembrolizumab + chemotherapy
+- After surgery
+- Pathologic complete response ↑
+- Event-free survival ↑
+- Standard of care · high-risk early-stage TNBC
+- Training the immune system
+- Training the immune system
+- Personalized neoantigen vaccine
+- Train the immune system
+- Find residual cells after surgery
+- microscopic residual cancer cells
+- Aim: prevent relapse in high-risk subtypes
+- A personalized neoantigen vaccine is made from the tumor's own markers, unique to each patient.
+- It trains the patient's immune cells to recognize that pattern.
+- After surgery, the trained cells find and destroy microscopic residual cancer cells.
+- The aim is to prevent relapse in high-risk subtypes. These vaccines are still in clinical trials.
+- How we approach breast surgery
+- breast-adv:deescalation:surgery
+- DNA in the bloodstream
+- DNA in the bloodstream
+- Tumor DNA shed into the bloodstream
+- Ultra-sensitive blood test
+- A tumor sheds microscopic fragments of its DNA into the bloodstream.
+- An ultra-sensitive blood test draws a sample and detects those fragments.
+- Earlier warning
+- Earlier warning
+- ctDNA blood test
+- months or years earlier
+- A ctDNA blood test can show a signal early.
+- A scan shows the recurrence much later.
+- The blood test can detect it months or years earlier.
+- Guiding decisions
+- Guiding decisions
+- Monitor treatment response in real time
+- Needs intensified therapy
+- Can safely avoid extra chemo
+- ctDNA lets oncologists monitor treatment response in real time.
+- It helps identify who needs intensified therapy,
+- and who can safely avoid extra chemo.
+- Doing less, safely
+- Doing less, safely
+- Neoadjuvant therapy
+- Fewer full axillary dissections
+- Radiation schedules
+- Lower lymphedema risk
+- Longer schedule
+- Shorter, hypofractionated
+- Omitted in select low-risk, older patients
+- Neoadjuvant (pre-surgery) systemic therapy can shrink many tumors completely before the operation.
+- So fewer patients need a full axillary lymph node dissection, which lowers the risk of lymphedema.
+- Radiation schedules are shorter (hypofractionated), or radiation is omitted in select low-risk, older patients.
+- Breast cancer subtypes
+- Read the section
+- Key recent advancements by breast cancer subtype
+- Hormone receptors on the cell
+- HER2 receptors on the cell
+- No hormone or HER2 receptors
+- More breast cancer questions, answered
+- breast-adv:explore:faq
+- Is a newer treatment right for you?
+- This page is for general information and does not replace medical advice. Suitability and availability of these treatments in India vary; your oncologist will advise what fits your diagnosis.
+- Last reviewed
+
+### PENDING DOCTOR
+
+- (breast-cancer-advancements.ts) clinical accuracy review, incl. availability in India. This page is about drugs,
+- (breast-cancer-advancements.ts) clinical accuracy review, incl. availability in India.
+- (breast-cancer-advancements.ts) confirm the drug-to-node mapping (false: one bracket over the whole pathway). */
+- (breast-cancer-advancements.ts) cards 2 and 3 ask what this page does not fully answer ("are they widely available?", "what side effects patients should watch for"). Supply those answers (we add them as sub-sections) or approve linking these cards to a consultation instead. No medical answer is written here.
 
 ## Book Appointment
 
@@ -2367,6 +2820,7 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 | llms.ts | home | NEW (one line per page that has no .seo.ts file). | The practice: services, robotic surgery, the doctor, outcomes, reviews, videos, FAQs and clinic locations. |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | Robotic cancer surgery with the da Vinci system: benefits, the cancers it treats, recovery and surgery numbers. |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | Breast cancer treatment: diagnosis, surgery options, outcomes, care financing, the surgeon and FAQs. |
+| llms.ts |  | NEW (one line per page that has no .seo.ts file). | The latest advancements in breast cancer treatment: antibody-drug conjugates, oral hormone therapies (SERDs), targeted pathway and CDK4/6 inhibitors, immunother… |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | Breast cancer questions answered: causes, how it spreads, treatment options (chemotherapy, targeted and hormone therapy), treatment costs in Bangalore and care … |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | > ${clinic.alternateName}: the cancer surgery practice of ${physician.name}, a ${physician.summary.charAt(0).toLowerCase()}${physician.summary.slice(1)}, India.… |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | - Doctor: ${physician.name}, ${physician.jobTitle} (${physician.qualifications}; trained at ${physician.training}) |
@@ -2380,6 +2834,10 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | Page: ${faqMeta.canonical} |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | ${faqMeta.canonical}#${q.id} |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | - [${q.question}](${faqMeta.canonical}#${q.id}) |
+| llms.ts |  | NEW (one line per page that has no .seo.ts file). | Page: ${url} |
+| llms.ts |  | NEW (one line per page that has no .seo.ts file). | ${url}#${a.id} |
+| llms.ts |  | NEW (one line per page that has no .seo.ts file). | - ${i.title}: ${richPlain(i.text)} |
+| llms.ts |  | NEW (one line per page that has no .seo.ts file). | - [${a.title}](${url}#${a.id}): ${a.insights.map((i) => i.title).join("; ")} |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | Page: ${pages[key].meta.canonical} |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | - Also called: ${c.alternateName.join(", ")} |
 | llms.ts |  | NEW (one line per page that has no .seo.ts file). | - Signs and symptoms: ${c.signOrSymptom.join(", ")} |
@@ -2431,6 +2889,7 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 - The practice: services, robotic surgery, the doctor, outcomes, reviews, videos, FAQs and clinic locations.
 - Robotic cancer surgery with the da Vinci system: benefits, the cancers it treats, recovery and surgery numbers.
 - Breast cancer treatment: diagnosis, surgery options, outcomes, care financing, the surgeon and FAQs.
+- The latest advancements in breast cancer treatment: antibody-drug conjugates, oral hormone therapies (SERDs), targeted pathway and CDK4/6 inhibitors, immunotherapy and cancer vaccines, ctDNA liquid biopsies and treatment de-escalation.
 - Breast cancer questions answered: causes, how it spreads, treatment options (chemotherapy, targeted and hormone therapy), treatment costs in Bangalore and care at OncoXpert.
 - > ${clinic.alternateName}: the cancer surgery practice of ${physician.name}, a ${physician.summary.charAt(0).toLowerCase()}${physician.summary.slice(1)}, India. Robotic, laparoscopic and open cancer surgery, second opinions and follow-up.
 - - Doctor: ${physician.name}, ${physician.jobTitle} (${physician.qualifications}; trained at ${physician.training})
@@ -2444,6 +2903,10 @@ PENDING DOCTOR item. `${…}` marks a figure filled in from the content (never r
 - Page: ${faqMeta.canonical}
 - ${faqMeta.canonical}#${q.id}
 - - [${q.question}](${faqMeta.canonical}#${q.id})
+- Page: ${url}
+- ${url}#${a.id}
+- - ${i.title}: ${richPlain(i.text)}
+- - [${a.title}](${url}#${a.id}): ${a.insights.map((i) => i.title).join("; ")}
 - Page: ${pages[key].meta.canonical}
 - - Also called: ${c.alternateName.join(", ")}
 - - Signs and symptoms: ${c.signOrSymptom.join(", ")}

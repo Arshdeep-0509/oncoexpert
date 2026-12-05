@@ -6,9 +6,9 @@ import { ChevronDown, ListTree, X } from "lucide-react";
 import { cn, focusRing } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { topicIcons } from "@/components/pages/breast-cancer-faq/topic-icons";
-import { scrollToAnchor } from "@/components/pages/breast-cancer-faq/faq-toc/scroll-to-anchor";
-import type { TocActive, TocLabels, TocTopic } from "@/components/pages/breast-cancer-faq/faq-toc/toc-types";
+import { tocIcons } from "@/components/shared/page-toc/toc-icons";
+import { scrollToAnchor } from "@/components/shared/page-toc/scroll-to-anchor";
+import type { TocActive, TocLabels, TocTopic } from "@/components/shared/page-toc/toc-types";
 
 type TocBarProps = {
   topics: readonly TocTopic[];
@@ -45,10 +45,7 @@ export function TocBar({ topics, labels, active, progress }: TocBarProps) {
     <div className="sticky top-16 z-30 border-b border-line bg-white/95 shadow-soft-sm lg:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <Container>
-          <SheetTrigger
-            aria-label={labels.open}
-            className={cn("flex min-h-14 w-full items-center gap-3 text-left", focusRing)}
-          >
+          <SheetTrigger className={cn("flex min-h-14 w-full items-center gap-3 text-left", focusRing)}>
             <span className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-accent-soft text-accent">
               <ListTree className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
             </span>
@@ -58,6 +55,8 @@ export function TocBar({ topics, labels, active, progress }: TocBarProps) {
               </span>
               <span className="block truncate font-display text-[15px] leading-snug text-ink">
                 {current?.title ?? labels.start}
+                {/* The visible text is the button's name (WCAG 2.5.3); the instruction follows it */}
+                <span className="sr-only">. {labels.open}</span>
               </span>
             </span>
             <ChevronDown className="size-5 shrink-0 text-muted" strokeWidth={1.75} aria-hidden="true" />
@@ -84,7 +83,7 @@ export function TocBar({ topics, labels, active, progress }: TocBarProps) {
           <nav aria-label={labels.nav} data-lenis-prevent className="overflow-y-auto overscroll-contain px-3 py-3">
             <ol className="space-y-1">
               {topics.map((t) => {
-                const Icon = topicIcons[t.icon];
+                const Icon = tocIcons[t.icon];
                 const isActive = active.section === t.id;
                 return (
                   <li key={t.id}>

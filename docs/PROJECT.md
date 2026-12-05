@@ -8,9 +8,10 @@ Pages so far: **Home** (`/`), **Robotic Surgery** (`/robotic-surgery/`), **Breas
 URL's spelling, kept for SEO), **About Us** (`/about-us/`), **Colorectal Cancer**
 (`/colon-cancer-hospital-bangalore/`), **Endometrial Cancer** (`/endometrial-cancer-hospital-bangalore/`),
 **Lung Cancer** (`/lung-cancer-in-bangalore/`), **Ovarian Cancer** (`/ovarian-cancer-hospital/`),
-**Thyroid Cancer** (`/thyroid-cancer/`), **Urology** (`/urology/`), **Stomach Cancer** (`/stomach-cancer/`) and
-**Breast Cancer FAQs** (`/breast-cancer-faq/`, the breast theme; extends the breast page's FAQ, which links to it).
-They share one site shell and one set of section components; each page has its own theme, except booking
+**Thyroid Cancer** (`/thyroid-cancer/`), **Urology** (`/urology/`), **Stomach Cancer** (`/stomach-cancer/`),
+**Breast Cancer FAQs** (`/breast-cancer-faq/`, the breast theme; extends the breast page's FAQ, which links to it) and
+**Breast Cancer Treatment Advancements** (`/breast-cancer-treatment-advancements/`, the breast theme; linked from the
+breast page's FAQ and the FAQ page's #treatment-options). They share one site shell and one set of section components; each page has its own theme, except booking
 and about, which share the `care` theme.
 
 ## Stack
@@ -25,16 +26,17 @@ and about, which share the `care` theme.
 - Fonts (next/font, loaded once in `app/layout.tsx`): Plus Jakarta Sans (UI/body, home display), Fraunces
   (breast display, emphasis words), Inter (robotic body)
 
-| Command                 | Does                                                             |
-| ----------------------- | ---------------------------------------------------------------- |
-| `npm run dev`           | dev server on :3000                                              |
-| `npm run build`         | production build (must pass)                                     |
-| `npm run lint`          | ESLint                                                           |
-| `npm run typecheck`     | `tsc --noEmit`                                                   |
-| `npm run format`        | Prettier (write); `format:check` to check                        |
-| `npm run images [page]` | fetch + resize a page's photos, make its og.jpg (default breast) |
-| `npx knip`              | unused files, exports, types, packages                           |
-| `npm run audit:faq`     | checks the built /breast-cancer-faq/ (run after `npm run build`) |
+| Command                      | Does                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`                | dev server on :3000                                                     |
+| `npm run build`              | production build (must pass)                                            |
+| `npm run lint`               | ESLint                                                                  |
+| `npm run typecheck`          | `tsc --noEmit`                                                          |
+| `npm run format`             | Prettier (write); `format:check` to check                               |
+| `npm run images [page]`      | fetch + resize a page's photos, make its og.jpg (default breast)        |
+| `npx knip`                   | unused files, exports, types, packages                                  |
+| `npm run audit:faq`          | checks the built /breast-cancer-faq/ (run after `npm run build`)        |
+| `npm run audit:advancements` | checks the built /breast-cancer-treatment-advancements/ (after a build) |
 
 Before committing: `npm run typecheck && npm run lint && npm run format:check && npm run build`.
 
@@ -70,9 +72,16 @@ components/
     appointment/             the form (lazy-loaded), its placeholder, Field, FormStyles type
     doctor-ring/             doctor-ring.css (prefix `aura-`), RingCounter (intro-aware count)
     reviews/                 ReviewsCarousel, ReviewCard, Stars, GoogleMark
+    diagram-fx/              diagram-fx.ts + .css: one-time diagram entrances keyed off InView (prefix `bfu-`),
+                             used by Breast FAQs and Advancements
+    page-toc/                PageToc (island: a long page's table of contents, Breast FAQs + Advancements; props:
+                             the page's grid and rail classes), TocRail (lg+ sticky rail; the section in view lists
+                             its H3s), TocBar (sticky "On this page" bar + bottom sheet listing every H3),
+                             use-active-anchor, scroll-to-anchor, toc-types, toc-icons (keys: `TocIcon`, content/types)
   ui/                        primitives: Button, Chip, Container, Counter, Eyebrow, InView, MotionToggle,
                              ProgressRing, Reveal, ScrollFillLine, ScrollVar, Section, SectionHeading,
-                             SwipeRow (`initialIndex?`: phones start on that card), text-styles.ts,
+                             SwipeRow (`initialIndex?`: phones start on that card), RichText (content RichText,
+                             `{ em }` runs in <em>; plain text: lib/rich-text.ts), text-styles.ts,
                              brand-icons.tsx (icon set) + shadcn: accordion, navigation-menu, select, sheet
   pages/home/                sections used only by Home (blocks 8–13 are the shared sections).
                              Hero: HomeHero + hero.css (prefix `orbit-`), hero-styles.ts, HeroHeadline,
@@ -116,20 +125,35 @@ components/
                              WarningSigns (the shared SymptomGrid), Modalities (+ ModalityCard, the treatment
                              journey; modalities.css, prefix `gastro-m-`), Approach (the shared TechniqueCompare)
   pages/breast-cancer-faq/   /breast-cancer-faq/ (breast theme). FaqHero (+ FaqRibbon; faq.css, prefix `bfaq-`,
-                             faq-styles.ts); FaqToc (island: + faq-toc/ TocRail (lg+ sticky rail; the section in
-                             view lists its H3s), TocBar (sticky "On this page" bar + bottom sheet listing every
-                             H3), use-active-anchor, scroll-to-anchor); FaqSection (one H2, its questions, then any
-                             children); QuestionBlock (H3 + HeadingLink + AnswerText + its diagram from
+                             faq-styles.ts); the shared PageToc (components/shared/page-toc); FaqSection (one H2,
+                             its questions, then any children: #oncoxpert's body, SectionNextLink); QuestionBlock (H3 + HeadingLink + AnswerText + its diagram from
                              diagrams.tsx, side by side from xl unless the question is `layout: "wide"`);
                              HeadingLink (island: the "#" link and copy-link button beside every H3);
                              layout-styles.ts (the rail + 760px reading-column grid); topic-icons.ts;
-                             diagram-fx.ts / diagram-fx.css (the shared one-time entrances, prefix `bfu-`).
+                             the shared diagram entrances (components/shared/diagram-fx, prefix `bfu-`).
                              Diagrams by section: understanding/ (RiskOrbit + CellStrip and the islands RiskNodes,
                              RiskBullets, RiskHighlight; SpreadMap; EarlyDetection + SignIcon), treatment/
                              (TherapyWheel + WheelRing, ChemoTiming, ChemoComfort, TargetedLock, CombinationPuzzle,
                              TreatmentJourney), hormone/ (HormoneCompare, EstrogenFactors), costs/ (CostExplorer:
                              prices from the breast page's pricing.cards, never retyped), oncoxpert/
                              (OncoxpertSection + TumorBoard: the #oncoxpert body, behind `showOncoxpertSection`)
+  pages/breast-cancer-advancements/  /breast-cancer-treatment-advancements/ (breast theme).
+                             AdvancementsHero (+ ShiftDiagram "The shift"; hero.css, prefix `bta-`, hero-styles.ts),
+                             AdvancementSection (one H2 in its advancement's accent, --adv-* in themes/breast.css),
+                             layout-styles.ts (rail + main column; text in a 760px measure, diagrams up to the full
+                             column); the shared PageToc and diagram-fx. AdvancementSection: the outlined number
+                             (section.css, prefix `bts-`), H2, lead + lead diagram, then InsightBlock (H3, text,
+                             diagrams) per sub-point; diagrams.tsx maps content keys to diagrams/ (AdcMechanism
+                             island with Replay, Her2Spectrum, Trop2Targets, Esr1Resistance, SerdCompare, SerdDegrade,
+                             CellCycleBrake, Cdk46Expansion, PathwayCascade, CheckpointUnlock, the PerioperativeTimeline
+                             island (scroll fill), VaccineTraining, CtdnaStream, CtdnaTimeline, CtdnaDecision,
+                             DeEscalation; diagrams.css, prefix `btd-`, diagram-motion.ts; subtypes/ (the
+                             SubtypeExplorer island: ARIA tabs + cards, SubtypeAvatar, and SubtypeTable: the CLIENT
+                             table, always rendered, stacked into cards on phones);
+                             ReceptorLock). ExploreCards (#explore: link cards with mini loops that run in view, then
+                             only on hover / focus), ConsultBand (#consult: disclaimer, "Last reviewed" once reviewedOn is
+                             set, the blush band with the lead surgeon). RichText: gene names as `{ em }` runs, drug names
+                             as `{ drug }` pills. One @graph from lib/jsonld.ts articlePageGraph
 content/
   types.ts                   shared content types (SectionTone, SectionLook, Review, …)
   site.ts                    nav, contact, socials, clinics, footer, WhatsApp, appointment services, a11y labels
@@ -171,6 +195,8 @@ scripts/
   make-portrait-cutout.mjs   one-off: Dr. Sunil's head cut out of the portrait (Home hero ring)
   motion-audit.mjs           npm run audit:motion (motion table per page)
   content-audit.mjs          npm run audit:content (SOURCE / NEW / PENDING per page)
+  advancements-audit.mjs     npm run audit:advancements (the built advancements page: every CLIENT string from the
+                             content file (via jiti) and from the brief, verbatim; headings, JSON-LD, meta, sitemap, llms)
   faq-audit.mjs              npm run audit:faq (the built /breast-cancer-faq/: headings, JSON-LD, meta, sitemap,
                              llms.txt, every CLIENT string of the brief verbatim; run after a build)
 public/images/               brand/ locations/ home/ breast-cancer/ robotic/ book-appointment/ about-us/
@@ -467,6 +493,7 @@ content files, so a figure changed there changes everywhere.
 | Booking                                                           | WebPage (speakable: the H1) · MedicalClinic + ReserveAction (target: the form) · BreadcrumbList                                                                                                                                                                                                                                                                                                                                   |
 | About                                                             | ProfilePage (mainEntity: the Physician) · Physician · MedicalClinic · BreadcrumbList                                                                                                                                                                                                                                                                                                                                              |
 | Colorectal, Endometrial, Lung, Ovarian, Thyroid, Urology, Stomach | MedicalWebPage (about the MedicalCondition, speakable, audience Patient; `reviewedBy` + `lastReviewed` once approved) · MedicalCondition (name, alternateName, possibleTreatment, signOrSymptom: from the page only) · Physician · MedicalClinic · BreadcrumbList · FAQPage (only while the quick answers render) · Offer per package (INR; a starting price as `priceSpecification.minPrice`; only once the prices are approved) |
+| Breast Cancer Advancements                                        | MedicalWebPage (about the MedicalCondition "Breast cancer", audience Patient, speakable; mainEntity the Article; `lastReviewed` + `reviewedBy` only once `reviewedOn` is set) · Article (headline = the H1, dateModified = registry lastModified) · BreadcrumbList · MedicalClinic. No FAQPage, no Drug mentions (lib/jsonld.ts has none)                                                                                         |
 | Breast Cancer FAQs                                                | MedicalWebPage (about the MedicalCondition "Breast cancer", audience Patient, speakable; mainEntity the FAQPage) · FAQPage (all 12 questions; every answer renders in full; answers from the same content via lib/faq-text.ts) · BreadcrumbList · MedicalClinic                                                                                                                                                                   |
 | Home, Robotic, Breast                                             | their own graphs from the shared nodes in lib/jsonld.ts; speakable; `reviewedBy` + `lastReviewed` once approved (Robotic, Breast)                                                                                                                                                                                                                                                                                                 |
 
@@ -1112,3 +1139,13 @@ over 5s pause on hover / focus or with the hero's 48px pause button, and stop of
   FAQPage of all 12, BreadcrumbList, MedicalClinic); /llms.txt lists the 12 questions, /llms-full.txt their answers.
   `npm run audit:faq` checks the built page; the motion audit now also reads `animation-name` rules (more rows for
   About, Colorectal and others: all "final state" under reduced motion).
+- Breast Cancer Treatment Advancements (`/breast-cancer-treatment-advancements/`): complete (5 Dec 2026), on the
+  breast theme and shell; linked from the breast page's FAQ and the FAQ page's #treatment-options, and links back to
+  both. Every word is in content/pages/breast-cancer-advancements.ts; the client's text is `SOURCE: CLIENT (render
+exactly)`, gene names as italic `{ em }` runs, drug names as `{ drug }` pills. PENDING DOCTOR: clinical accuracy
+  review incl. availability in India (`reviewedOn` empty until then: it switches on "Last reviewed" and the
+  graph's `lastReviewed`). Hero with "The shift"; the shared PageToc; five advancements (outlined number, lead, insight
+  blocks, one accent each, 16 diagrams with text alternatives); the subtype explorer over the CLIENT table; explore
+  cards; the consult band. One @graph (MedicalWebPage, Article, BreadcrumbList, MedicalClinic). `npm run
+audit:advancements` checks the built page. The TOC and the diagram entrances are shared with the FAQ page
+  (components/shared/page-toc, components/shared/diagram-fx).

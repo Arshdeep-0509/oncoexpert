@@ -1,5 +1,5 @@
 import type { SignIcon as SignIconKey } from "@/content/pages/breast-cancer-faq";
-import { at, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /* Simple, respectful line art on a 40 × 40 grid: an abstract breast outline and the change. */
 const OUTLINE = "M6 9 C6 25 13 31 20 31 C27 31 34 25 34 9";

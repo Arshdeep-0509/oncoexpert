@@ -37,7 +37,11 @@ const PAGES = {
   },
   "Breast Cancer FAQ": {
     dirs: ["components/pages/breast-cancer-faq"],
-    shared: [],
+    shared: ["components/shared/diagram-fx"],
+  },
+  "Breast Cancer Advancements": {
+    dirs: ["components/pages/breast-cancer-advancements"],
+    shared: ["components/shared/diagram-fx"],
   },
   Stomach: {
     dirs: ["components/pages/stomach-cancer"],

@@ -3,7 +3,7 @@ import { Stethoscope, TrendingUp } from "lucide-react";
 import { hormoneCompare } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 const half = "flex flex-col gap-4 rounded-lg bg-surface p-5 ring-1 ring-line in-data-[tone=alt]:bg-surface-alt md:p-6";
 const tag = "rounded-pill bg-surface-alt px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-line";

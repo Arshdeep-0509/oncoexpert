@@ -1,6 +1,6 @@
 import { riskOrbit } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
-import { at, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /** A smooth closed blob through `n` points around (cx, cy), radius r × (1 + wobble). Deterministic. */
 function blob(cx: number, cy: number, r: number, wobble: readonly number[]) {

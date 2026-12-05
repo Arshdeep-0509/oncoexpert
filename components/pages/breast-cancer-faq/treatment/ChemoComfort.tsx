@@ -2,7 +2,7 @@ import { HeartHandshake, Syringe } from "lucide-react";
 import { chemoComfort } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
-import { at, diagramCard, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 const panel = "rounded-lg bg-surface p-4 ring-1 ring-line in-data-[tone=alt]:bg-surface-alt md:p-5";
 

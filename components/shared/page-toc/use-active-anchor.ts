@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import type { TocActive, TocTopic } from "@/components/pages/breast-cancer-faq/faq-toc/toc-types";
+import type { TocActive, TocTopic } from "@/components/shared/page-toc/toc-types";
 
 /** The reading line: a thin band 35% down the screen. Whatever crosses it is "in view". */
 const BAND = "-35% 0px -64% 0px";

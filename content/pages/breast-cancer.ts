@@ -772,6 +772,12 @@ export const faq = {
     href: "/breast-cancer-faq/",
     cta: "breast:faq:all-questions",
   },
+  // SOURCE: NEW. PENDING DOCTOR: approve. (Link under the cards to /breast-cancer-treatment-advancements/)
+  advancements: {
+    label: "Latest advancements in breast cancer treatment",
+    href: "/breast-cancer-treatment-advancements/",
+    cta: "breast:advancements:open",
+  },
   items: [
     {
       question: "What treatments are available for breast cancer at OncoXpert?",

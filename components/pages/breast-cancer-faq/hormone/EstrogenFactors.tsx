@@ -3,7 +3,7 @@ import { estrogenFactors } from "@/content/pages/breast-cancer-faq";
 import { cn } from "@/lib/utils";
 import { InView } from "@/components/ui/InView";
 import { AppointmentButton } from "@/components/shared/AppointmentButton";
-import { at, diagramCard, diagramHeading, fx } from "@/components/pages/breast-cancer-faq/diagram-fx";
+import { at, diagramCard, diagramHeading, fx } from "@/components/shared/diagram-fx/diagram-fx";
 
 /** Where each dial's needle comes to rest (decorative: no scale, no figures). */
 const RESTS = ["-35deg", "20deg", "-5deg"];

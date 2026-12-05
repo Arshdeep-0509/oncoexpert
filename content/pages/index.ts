@@ -7,6 +7,7 @@ import type { PageEntry } from "@/content/types";
 import { meta as homeMeta } from "@/content/pages/home";
 import { meta as breastMeta } from "@/content/pages/breast-cancer";
 import { meta as breastFaqMeta } from "@/content/pages/breast-cancer-faq";
+import { meta as breastAdvancementsMeta } from "@/content/pages/breast-cancer-advancements";
 import { meta as roboticMeta } from "@/content/pages/robotic-surgery";
 import { meta as bookMeta } from "@/content/pages/book-appointment";
 import { meta as aboutMeta } from "@/content/pages/about-us";
@@ -40,7 +41,7 @@ export const pages = {
   },
   "breast-cancer-hospital-bangalore": {
     slug: "breast-cancer-hospital-bangalore",
-    lastModified: "2026-12-03",
+    lastModified: "2026-12-05",
     path: "/breast-cancer-hospital-bangalore/",
     title: breastMeta.title,
     theme: "breast",
@@ -50,12 +51,22 @@ export const pages = {
   // Extends the breast page's FAQ (linked from it).
   "breast-cancer-faq": {
     slug: "breast-cancer-faq",
-    lastModified: "2026-12-03",
+    lastModified: "2026-12-05",
     path: "/breast-cancer-faq/",
     title: breastFaqMeta.title,
     theme: "breast",
     themeColor: "#FFF5F7",
     meta: breastFaqMeta,
+  },
+  // A separate page that grows out of the breast page (linked from it and from the FAQ page).
+  "breast-cancer-advancements": {
+    slug: "breast-cancer-advancements",
+    lastModified: "2026-12-05",
+    path: "/breast-cancer-treatment-advancements/",
+    title: breastAdvancementsMeta.title,
+    theme: "breast",
+    themeColor: "#FFF5F7",
+    meta: breastAdvancementsMeta,
   },
   // The live URL, misspelling included ("appoinment"): it is indexed and linked site-wide.
   "book-your-appoinment-page": {

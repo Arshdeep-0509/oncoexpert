@@ -67,6 +67,7 @@ export default function BreastCancerPage() {
         items={faq.items}
         locations={site.locations}
         structuredData={false}
+        moreLinks={[faq.allQuestions, faq.advancements]}
       />
       <Locations tone="surface" />
       <FinalCta image={{ src: finalImage.src, focal: finalImage.focal }} />

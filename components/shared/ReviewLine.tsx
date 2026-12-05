@@ -19,7 +19,7 @@ export function ReviewLine({ className }: { className?: string }) {
       <BadgeCheck className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.75} aria-hidden="true" />
       <span>
         <span className="whitespace-nowrap">{medicalReviewLine.reviewedBy}</span>{" "}
-        <a href="/about-us/" className="font-semibold whitespace-nowrap text-ink underline-offset-4 hover:underline">
+        <a href="/dr-sunil-navalgund/" className="font-semibold whitespace-nowrap text-ink underline-offset-4 hover:underline">
           {org.physician.name}
         </a>
         <span aria-hidden="true"> · </span>

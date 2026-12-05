@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Construction } from "lucide-react";
 import { notFound } from "@/content/pages/not-found";
 import { pageList } from "@/content/pages";
-import { site } from "@/content/site";
+import { site, type NavChild } from "@/content/site";
 import { prefetchFor } from "@/lib/nav";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Container } from "@/components/ui/Container";
@@ -15,7 +15,9 @@ export const metadata: Metadata = { title: { absolute: notFound.meta.title }, ro
 // The rebuilt cancer pages, in the Services menu's order and words.
 const built = new Set(pageList.map((p) => p.path));
 const services = site.nav
-  .flatMap((item) => ("children" in item && item.children ? item.children : []))
+  .flatMap((item): readonly NavChild[] =>
+    "children" in item && !("dropdownOnly" in item) ? (item.children ?? []) : [],
+  )
   .filter((s) => built.has(s.href));
 
 /**

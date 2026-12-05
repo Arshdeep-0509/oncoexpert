@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "images": "node scripts/fetch-images.mjs",
     "audit:motion": "node scripts/motion-audit.mjs > docs/MOTION.md",
-    "audit:content": "node scripts/content-audit.mjs > docs/CONTENT-AUDIT.md"
+    "audit:content": "node scripts/content-audit.mjs > docs/CONTENT-AUDIT.md",
+    "audit:faq": "node scripts/faq-audit.mjs",
+    "audit:advancements": "node scripts/advancements-audit.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

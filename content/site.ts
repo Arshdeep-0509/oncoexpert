@@ -13,10 +13,28 @@ import type { Location } from "@/content/types";
 
 /** Icon keys are mapped to lucide icons in components/layout/nav-icons.tsx. */
 export type ServiceIcon =
-  "breast" | "colorectal" | "endometrial" | "lung" | "urology" | "stomach" | "ovarian" | "thyroid";
+  | "breast"
+  | "colorectal"
+  | "endometrial"
+  | "lung"
+  | "urology"
+  | "stomach"
+  | "ovarian"
+  | "thyroid"
+  | "blog"
+  | "forum"
+  | "media"
+  | "caseStudies"
+  | "events";
 
 export type NavChild = { label: string; href: string; icon: ServiceIcon };
-export type NavItem = { label: string; href: string; children?: readonly NavChild[] };
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: readonly NavChild[];
+  /** A dropdown with no overview page: no "all" link under its items. */
+  dropdownOnly?: boolean;
+};
 
 export type SocialKey = "facebook" | "instagram" | "linkedin" | "youtube";
 
@@ -52,7 +70,20 @@ export const site = {
         { label: "Thyroid Cancer", href: "/thyroid-cancer/", icon: "thyroid" },
       ],
     },
-    { label: "About Us", href: "/about-us/" },
+    { label: "Dr. Sunil Navalgund", href: "/dr-sunil-navalgund/" },
+    // SOURCE: NEW. The pages are blank placeholders for now (app/(resources)/).
+    {
+      label: "Resources",
+      href: "#resources",
+      dropdownOnly: true,
+      children: [
+        { label: "Blog", href: "/blog/", icon: "blog" },
+        { label: "Forum", href: "/forum/", icon: "forum" },
+        { label: "Media Coverage", href: "/media-coverage/", icon: "media" },
+        { label: "Case Studies", href: "/case-studies/", icon: "caseStudies" },
+        { label: "Events", href: "/events/", icon: "events" },
+      ],
+    },
   ] satisfies readonly NavItem[],
 
   // SOURCE: EXISTING

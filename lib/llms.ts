@@ -12,6 +12,14 @@ import { stomachSeo } from "@/content/pages/stomach-cancer.seo";
 import { approvals } from "@/content/shared/approvals";
 import { organization as org } from "@/content/shared/organization";
 import { site } from "@/content/site";
+import { meta as faqMeta, topics as faqTopics } from "@/content/pages/breast-cancer-faq";
+import { faqAnswerText } from "@/lib/faq-text";
+import { richPlain } from "@/lib/rich-text";
+import {
+  advancements,
+  hero as advancementsHero,
+  meta as advancementsMeta,
+} from "@/content/pages/breast-cancer-advancements";
 
 /*
  * /llms.txt and /llms-full.txt (llmstxt.org): a plain-text summary of the practice for AI answer
@@ -37,6 +45,10 @@ const purposes: Partial<Record<keyof typeof pages, string>> = {
     "Robotic cancer surgery with the da Vinci system: benefits, the cancers it treats, recovery and surgery numbers.",
   "breast-cancer-hospital-bangalore":
     "Breast cancer treatment: diagnosis, surgery options, outcomes, care financing, the surgeon and FAQs.",
+  "breast-cancer-advancements":
+    "The latest advancements in breast cancer treatment: antibody-drug conjugates, oral hormone therapies (SERDs), targeted pathway and CDK4/6 inhibitors, immunotherapy and cancer vaccines, ctDNA liquid biopsies and treatment de-escalation.",
+  "breast-cancer-faq":
+    "Breast cancer questions answered: causes, how it spreads, treatment options (chemotherapy, targeted and hormone therapy), treatment costs in Bangalore and care at OncoXpert.",
   "book-your-appoinment-page": bookSeo.purpose,
   "about-us": aboutSeo.purpose,
 };
@@ -68,12 +80,65 @@ function pageLines() {
   });
 }
 
-/** /llms.txt: the practice, then one line per page. */
-export function llmsTxt() {
-  return [...header(), "", "## Pages", "", ...pageLines(), ""].join("\n");
+/**
+ * The breast cancer FAQ page's questions, each linked to its own anchor; with `answers`, each
+ * followed by its whole answer (the same text as the page and its FAQPage). SOURCE: CLIENT.
+ */
+function faqLines(answers: boolean) {
+  return [
+    "",
+    "## Breast cancer questions",
+    "",
+    `Page: ${faqMeta.canonical}`,
+    ...faqTopics.flatMap((t) =>
+      t.questions.flatMap((q) =>
+        answers
+          ? ["", `### ${q.question}`, "", `${faqMeta.canonical}#${q.id}`, "", faqAnswerText(q)]
+          : [`- [${q.question}](${faqMeta.canonical}#${q.id})`],
+      ),
+    ),
+  ];
 }
 
-/** /llms-full.txt: as llms.txt, plus each cancer page's condition facts (and, once approved, its answers). */
+/**
+ * The advancements page's five sections, each linked to its anchor; with `full`, each followed by
+ * its own text (lead and sub-points, exactly as the page shows them: SOURCE CLIENT), so nothing here
+ * goes beyond what the page says. PENDING DOCTOR: clinical accuracy review, as for the page.
+ */
+function advancementLines(full: boolean) {
+  const url = advancementsMeta.canonical;
+  return [
+    "",
+    "## Latest advancements in breast cancer treatment",
+    "",
+    `Page: ${url}`,
+    ...(full ? ["", advancementsHero.intro] : []),
+    ...advancements.flatMap((a) =>
+      full
+        ? [
+            "",
+            `### ${a.title}`,
+            "",
+            `${url}#${a.id}`,
+            ...(a.lead ? ["", richPlain(a.lead)] : []),
+            ...a.insights.flatMap((i) => ["", `- ${i.title}: ${richPlain(i.text)}`]),
+          ]
+        : [`- [${a.title}](${url}#${a.id}): ${a.insights.map((i) => i.title).join("; ")}`],
+    ),
+  ];
+}
+
+/** /llms.txt: the practice, then one line per page, then the FAQ page's questions and the advancements. */
+export function llmsTxt() {
+  return [...header(), "", "## Pages", "", ...pageLines(), ...faqLines(false), ...advancementLines(false), ""].join(
+    "\n",
+  );
+}
+
+/**
+ * /llms-full.txt: as llms.txt, plus each cancer page's condition facts (and, once approved, its
+ * answers), the FAQ page's questions with their answers, and the advancements page's sections.
+ */
 export function llmsFullTxt() {
   const sections = (Object.keys(cancer) as (keyof typeof pages)[]).flatMap((key) => {
     const seo = cancer[key];
@@ -94,5 +159,15 @@ export function llmsFullTxt() {
       ...(approvals.quickAnswers ? seo.quickAnswers.flatMap((q) => ["", `### ${q.question}`, "", q.answer]) : []),
     ];
   });
-  return [...header(), "", "## Pages", "", ...pageLines(), ...sections, ""].join("\n");
+  return [
+    ...header(),
+    "",
+    "## Pages",
+    "",
+    ...pageLines(),
+    ...sections,
+    ...faqLines(true),
+    ...advancementLines(true),
+    "",
+  ].join("\n");
 }

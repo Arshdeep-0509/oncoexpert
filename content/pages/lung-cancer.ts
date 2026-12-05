@@ -487,7 +487,7 @@ export const surgeon = {
   stats: [{ value: 15, suffix: "+ Years", label: "Clinical Experience" }],
   // SOURCE: NEW (the live block has no buttons; labels as on the endometrial and colorectal pages)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
-  link: { label: "View Full Profile", href: "/about-us/" },
+  link: { label: "View Full Profile", href: "/dr-sunil-navalgund/" },
   image: "doctor",
 } as const satisfies {
   label: string;

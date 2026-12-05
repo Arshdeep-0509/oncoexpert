@@ -17,16 +17,25 @@ properties and are not listed.
 
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.ab-fadeDown` | ab-fadeDown (about.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.ab-fadeUp` | ab-fadeUp (about.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.ab-wordRise` | ab-wordRise (about.css) | page load (after the intro) | 0.95s | no | n/a (runs once) | final state (no animation) |
 | `[data-revealed] .ab-iconDraw :is(path, circle, line, rect, polyline…` | ab-iconDraw (about.css) | page load (after the intro) | 1.1s | no | n/a (runs once) | final state (no animation) |
 | `[data-revealed] .ab-sweep` | ab-sweepFade (about.css) | page load (after the intro) | 1.9s | no | n/a (runs once) | final state (no animation) |
 | `[data-revealed] .ab-sweep::before` | ab-spin (about.css) | page load (after the intro) | 1.6s | no | n/a (runs once) | final state (no animation) |
 | `[data-inview] .ab-qmark path` | ab-draw (about.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
 | `.ab-ringSpin` | ab-spin (about.css) | page load (after the intro) | 60s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
+| `.aura-fadeIn` | aura-fadeIn (doctor-ring.css) | page load (after the intro) | 1.2s | no | n/a (runs once) | final state (no animation) |
 | `.aura-window[data-half="r"] :is(.aura-piece, .aura-paint)` | aura-draw (doctor-ring.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
 | `.aura-window[data-half="l"] :is(.aura-piece, .aura-paint)` | aura-draw (doctor-ring.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.aura-window[data-half] .aura-paint` | aura-undraw (doctor-ring.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
 | `.aura-spin` | aura-spin (doctor-ring.css) | page load (after the intro) | 90s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
+| `.aura-sparkIn` | aura-pop (doctor-ring.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
 | `.aura-twinkle` | aura-twinkle (doctor-ring.css) | page load (after the intro) | 4.8s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
+| `.aura-rise` | aura-rise (doctor-ring.css) | page load (after the intro) | 0.9s | no | n/a (runs once) | final state (no animation) |
 | `.aura-iris` | aura-iris (doctor-ring.css) | page load (after the intro) | 1s | no | n/a (runs once) | final state (no animation) |
+| `.aura-crownIn` | aura-fadeIn (doctor-ring.css) | page load (after the intro) | 0.45s | no | n/a (runs once) | final state (no animation) |
+| `.aura-pop` | aura-pop (doctor-ring.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
 | `.aura-float` | aura-float (doctor-ring.css) | page load (after the intro) | var(--float, 7s) | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
 
 ## Colorectal
@@ -42,6 +51,10 @@ properties and are not listed.
 | `.cxa-card:is(:hover, [data-active]) .cxa-isrLower` | cxa-isrLower-again (approach.css) | an interaction (state change) | 4.2s | no | n/a (runs once) | final state (no animation) |
 | `.cxa-card:is(:hover, [data-active]) .cxa-isrBowel` | cxa-isrBowel-again (approach.css) | an interaction (state change) | 4.2s | no | n/a (runs once) | final state (no animation) |
 | `.cxa-card:is(:hover, [data-active]) .cxa-isrDone` | cxa-isrDone-again (approach.css) | an interaction (state change) | 4.2s | no | n/a (runs once) | final state (no animation) |
+| `.cx-fadeDown` | cx-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.cx-fadeUp` | cx-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.cx-pop` | cx-pop (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.cx-wordRise` | cx-rise (hero.css) | page load (after the intro) | 0.85s | no | n/a (runs once) | final state (no animation) |
 | `.cx-underline path` | cx-draw (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
 | `.cx-float` | cx-float (hero.css) | page load (after the intro) | 7s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
 | `.cx-shine::after` | cx-shine (hero.css) | page load (after the intro) | 6s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
@@ -54,6 +67,10 @@ properties and are not listed.
 
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.ex-fadeDown` | ex-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ex-fadeUp` | ex-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ex-pop` | ex-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.ex-wordRise` | ex-rise (hero.css) | page load (after the intro) | 0.85s | no | n/a (runs once) | final state (no animation) |
 | `.ex-line` | ex-draw (hero.css) | page load (after the intro) | 1.4s | no | n/a (runs once) | final state (no animation) |
 | `.ex-float` | ex-float (hero.css) | page load (after the intro) | var(--float, 6s) | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
 | `.ex-bloom` | ex-turn (hero.css) | page load (after the intro) | 90s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
@@ -72,6 +89,10 @@ properties and are not listed.
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
 | `.lud-caption` | lud-in (diagnosis.css) | page load (after the intro) | 0.5s | no | n/a (runs once) | final state (no animation) |
+| `.lu-fadeDown` | lu-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.lu-fadeUp` | lu-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.lu-pop` | lu-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.lu-wordRise` | lu-rise (hero.css) | page load (after the intro) | 0.85s | no | n/a (runs once) | final state (no animation) |
 | `.lu-underline path` | lu-draw (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
 | `.lu-draw` | lu-draw (hero.css) | page load (after the intro) | var(--dur) | no | n/a (runs once) | final state (no animation) |
 | `.lu-alv` | lu-pop (hero.css) | page load (after the intro) | 0.45s | no | n/a (runs once) | final state (no animation) |
@@ -106,7 +127,14 @@ properties and are not listed.
 | `.ovd-tray[data-inview] .ovd-tile:hover .ovd-sweep` | ovd-sweep2 (diagnostics.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
 | `.ovd-tray[data-inview] .ovd-tile:hover .ovd-slice` | ovd-fan2 (diagnostics.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
 | `.ovd-tray[data-inview] .ovd-tile:hover .ovd-rung` | ovd-draw2 (diagnostics.css) | scrolled into view | 0.4s | no | n/a (runs once) | final state (no animation) |
+| `.ov-fadeDown` | ov-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ov-fadeUp` | ov-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ov-wordRise` | ov-rise (hero.css) | page load (after the intro) | 0.85s | no | n/a (runs once) | final state (no animation) |
 | `.ov-underline path` | ov-draw (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
+| `.ov-scan` | ov-scan (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.ov-warm` | ov-warm (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.ov-calm` | ov-calm (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.ov-bead` | ov-bead (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
 | `.ov-storyStep` | ov-fadeUp (hero.css) | page load (after the intro) | 0.6s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
 | `.ov-art` | ov-float (hero.css) | page load (after the intro) | 8s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
 | `.ov-orbit` | ov-turn (hero.css) | page load (after the intro) | 60s | yes | pause button (48px), hover / focus, off-screen | final state (no animation) |
@@ -137,6 +165,11 @@ properties and are not listed.
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
 | `.tye-diagram[data-state="late"] .tye-travel` | tye-travel (early-detection.css) | an interaction (state change) | 0.8s | no | n/a (runs once) | final state (no animation) |
+| `.ty-fadeDown` | ty-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ty-fadeUp` | ty-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.ty-pop` | ty-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.ty-fadeIn` | ty-fadeIn (hero.css) | page load (after the intro) | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.ty-wordRise` | ty-rise (hero.css) | page load (after the intro) | 0.85s | no | n/a (runs once) | final state (no animation) |
 | `.ty-underline path` | ty-draw (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
 | `.ty-isthmus` | ty-draw (hero.css) | page load (after the intro) | 0.4s | no | n/a (runs once) | final state (no animation) |
 | `.ty-lobe` | ty-draw (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
@@ -158,6 +191,10 @@ properties and are not listed.
 
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.uro-fadeDown` | uro-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.uro-fadeUp` | uro-fadeUp (hero.css) | page load (after the intro) | 0.75s | no | n/a (runs once) | final state (no animation) |
+| `.uro-pop` | uro-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.uro-fadeIn` | uro-fadeIn (hero.css) | page load (after the intro) | 1.2s | no | n/a (runs once) | final state (no animation) |
 | `.uro-line` | uro-draw (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
 | `.uro-fill` | uro-fill (hero.css) | page load (after the intro) | 0.9s | no | n/a (runs once) | final state (no animation) |
 | `.uro-pulse` | uro-pulse (hero.css) | page load (after the intro) | 3.6s | yes | pause button (48px), off-screen | final state (no animation) |
@@ -172,10 +209,69 @@ properties and are not listed.
 | `[data-inview] .uro-ld-live::after` | uro-ld-breathe (leadership.css) | scrolled into view | 2.4s | repeats | n/a (runs once) | final state (no animation) |
 | `.uro-pv-spare[data-mode="spare"] .uro-pv-cut` | uro-pv-draw (preservation.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
 
+## Breast Cancer FAQ
+
+| Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.bfaq-fadeUp` | bfaq-fadeUp (faq.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bfaq-ribbonLine` | bfaq-draw (faq.css) | page load (after the intro) | 2.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfaq-drift` | bfaq-drift (faq.css) | page load (after the intro) | 18s | yes | pause button (48px), off-screen | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-shrink` | bfu-shrink (diagram-fx.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-settle` | bfu-settle (diagram-fx.css) | scrolled into view | 1.8s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dock` | bfu-dock (diagram-fx.css) | scrolled into view | 1.3s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-scatter` | bfu-scatter (diagram-fx.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dim` | bfu-dim (diagram-fx.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-drip` | bfu-drip (diagram-fx.css) | scrolled into view | 1.5s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-pop` | bfu-pop (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-fade` | bfu-fade (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-rise` | bfu-rise (diagram-fx.css) | scrolled into view | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growY` | bfu-growY (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growX` | bfu-growX (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-draw` | bfu-draw (diagram-fx.css) | scrolled into view | var(--dur, 0.9s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-slide` | bfu-slide (diagram-fx.css) | scrolled into view | 1.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-halo` | bfu-pulse (diagram-fx.css) | scrolled into view | 1.8s | repeats | n/a (runs once) | final state (no animation) |
+
+## Breast Cancer Advancements
+
+| Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
+| --- | --- | --- | --- | --- | --- | --- |
+| `.bfu-stage[data-inview] .btd-spin` | btd-spin (diagrams.css) | scrolled into view | var(--dur, 4.4s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-growLeft` | btd-growLeft (diagrams.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-pulse` | btd-pulse (diagrams.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-flow` | btd-flow (diagrams.css) | scrolled into view | var(--dur, 3s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-shrinkX` | btd-shrinkX (diagrams.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-bob` | btd-bob (diagrams.css) | scrolled into view | 1.6s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-glide` | btd-glide (diagrams.css) | scrolled into view | 2.2s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .btd-approach` | btd-approach (diagrams.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.bta-fadeUp` | bta-fadeUp (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bta-pop` | bta-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bta-fade` | bta-fade (hero.css) | page load (after the intro) | 0.8s | no | n/a (runs once) | final state (no animation) |
+| `.bta-wash` | bta-wash (hero.css) | page load (after the intro) | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bta-draw.bta-step` | bta-draw (hero.css) | page load (after the intro) | var(--dur, 0.8s) | no | n/a (runs once) | final state (no animation) |
+| `.bta-hero[data-paused] .bta-step` | none (hero.css) | page load (after the intro) |  | no | n/a (runs once) | final state (no animation) |
+| `.bts-stage[data-inview] .bts-num` | bts-numDraw (section.css) | scrolled into view | 2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-shrink` | bfu-shrink (diagram-fx.css) | scrolled into view | 1.4s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-settle` | bfu-settle (diagram-fx.css) | scrolled into view | 1.8s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dock` | bfu-dock (diagram-fx.css) | scrolled into view | 1.3s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-scatter` | bfu-scatter (diagram-fx.css) | scrolled into view | 1.1s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-dim` | bfu-dim (diagram-fx.css) | scrolled into view | 0.9s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-drip` | bfu-drip (diagram-fx.css) | scrolled into view | 1.5s | repeats | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-pop` | bfu-pop (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-fade` | bfu-fade (diagram-fx.css) | scrolled into view | 0.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-rise` | bfu-rise (diagram-fx.css) | scrolled into view | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growY` | bfu-growY (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-growX` | bfu-growX (diagram-fx.css) | scrolled into view | 1.2s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-draw` | bfu-draw (diagram-fx.css) | scrolled into view | var(--dur, 0.9s) | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-slide` | bfu-slide (diagram-fx.css) | scrolled into view | 1.6s | no | n/a (runs once) | final state (no animation) |
+| `.bfu-stage[data-inview] .bfu-halo` | bfu-pulse (diagram-fx.css) | scrolled into view | 1.8s | repeats | n/a (runs once) | final state (no animation) |
+
 ## Stomach
 
 | Element | Animation | Trigger | Duration | Loop | Pause / stop | Reduced motion |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.gastro-fadeDown` | gastro-fadeDown (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
+| `.gastro-fadeUp` | gastro-fadeUp (hero.css) | page load (after the intro) | 0.75s | no | n/a (runs once) | final state (no animation) |
+| `.gastro-pop` | gastro-pop (hero.css) | page load (after the intro) | 0.6s | no | n/a (runs once) | final state (no animation) |
 | `.gastro-line` | gastro-draw (hero.css) | page load (after the intro) | 0.7s | no | n/a (runs once) | final state (no animation) |
 | `.gastro-fill` | gastro-fade (hero.css) | page load (after the intro) | 0.9s | no | n/a (runs once) | final state (no animation) |
 | `.gastro-line.gastro-fold` | gastro-draw (hero.css) | page load (after the intro) | 0.7s | yes | pause button (48px), off-screen | final state (no animation) |

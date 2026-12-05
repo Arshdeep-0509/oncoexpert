@@ -481,7 +481,7 @@ export const surgeon = {
     { value: 95, suffix: "%", label: "Success Rate" },
   ],
   // SOURCE: EXISTING (label). The live link goes nowhere ("#"); it now opens About Us.
-  cta: { label: "View Full Profile", href: "/about-us/" },
+  cta: { label: "View Full Profile", href: "/dr-sunil-navalgund/" },
   image: "doctor",
 } as const satisfies SurgeonContent;
 

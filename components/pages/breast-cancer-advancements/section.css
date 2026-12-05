@@ -1,0 +1,37 @@
+/* ==================================================================
+   /breast-cancer-treatment-advancements/ sections: the big outlined number of each advancement.
+   Plain CSS, prefix `bts-` (see "Page CSS" in docs/PROJECT.md). The diagrams use the shared
+   components/shared/diagram-fx (prefix `bfu-`).
+   - The number's outline draws in once, when it scrolls into view (InView: data-inview).
+   - Default style is the final state; the start state and the draw sit in no-preference.
+   ================================================================== */
+
+.bts-num {
+  fill: none;
+  stroke: var(--sec-accent, var(--accent));
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  /* Longer than the outline of any two digits, so one dash covers it */
+  stroke-dasharray: 420;
+  stroke-dashoffset: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bts-stage .bts-num {
+    stroke-dashoffset: 420;
+  }
+  .bts-stage[data-inview] .bts-num {
+    animation: bts-numDraw 2s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+  }
+}
+
+@keyframes bts-numDraw {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -265,3 +265,28 @@ export type CancerPageSeo = {
   /** One line for llms.txt: what the page is for. */
   purpose: string;
 };
+
+/* ------------------------------------------------------------------ */
+/* Page table of contents (components/shared/page-toc)                 */
+/* ------------------------------------------------------------------ */
+
+/** Icon keys for TOC entries, hero chips and section badges (components/shared/page-toc/toc-icons.ts). */
+export type TocIcon =
+  | "ribbon"
+  | "stethoscope"
+  | "pill"
+  | "indian-rupee"
+  | "hospital"
+  | "link"
+  | "target"
+  | "shield"
+  | "droplet"
+  | "table"
+  | "compass";
+
+/**
+ * Text with italic runs, e.g. gene names: ["Mutations in the ", { em: "ESR1" }, " gene"]. A plain
+ * string is the same as a one-part array. `drug`: a drug name exactly as written ("elacestrant
+ * (Orserdu)"), shown as a subtle pill. Rendered by components/ui/RichText.tsx.
+ */
+export type RichText = string | readonly (string | { em: string } | { drug: string })[];

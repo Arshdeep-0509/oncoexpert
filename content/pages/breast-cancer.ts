@@ -693,7 +693,7 @@ export const surgeon = {
   // SOURCE: EXISTING (button label from the robotic page)
   cta: { label: "Book Appointment with Dr. Sunil", service: "Consultation" },
   // SOURCE: NEW (the name links to About Us; analytics label)
-  profile: { href: "/about-us/", cta: "breast:surgeon:profile" },
+  profile: { href: "/dr-sunil-navalgund/", cta: "breast:surgeon:profile" },
   image: {
     src: "/images/brand/dr-sunil-navalgund.png",
     // SOURCE: NEW
@@ -766,6 +766,18 @@ export const faq = {
   title: "Questions women often ask",
   // SOURCE: NEW (contact card after the questions)
   contactTitle: "Still have a question?",
+  // SOURCE: NEW. PENDING DOCTOR: approve. (Link under the cards to /breast-cancer-faq/)
+  allQuestions: {
+    label: "See all breast cancer questions",
+    href: "/breast-cancer-faq/",
+    cta: "breast:faq:all-questions",
+  },
+  // SOURCE: NEW. PENDING DOCTOR: approve. (Link under the cards to /breast-cancer-treatment-advancements/)
+  advancements: {
+    label: "Latest advancements in breast cancer treatment",
+    href: "/breast-cancer-treatment-advancements/",
+    cta: "breast:advancements:open",
+  },
   items: [
     {
       question: "What treatments are available for breast cancer at OncoXpert?",

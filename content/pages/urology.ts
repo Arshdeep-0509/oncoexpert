@@ -517,7 +517,7 @@ export const surgeon = {
   // SOURCE: EXISTING (label; "#" on the live page); NEW (service)
   cta: { label: "Book Your Appointment", service: "Consultation" },
   // SOURCE: NEW (the name links to the profile, analytics label; as on Breast and Endometrial)
-  profile: { href: "/about-us/", cta: "urology:surgeon:profile" },
+  profile: { href: "/dr-sunil-navalgund/", cta: "urology:surgeon:profile" },
   // SOURCE: EXISTING. The quote, its straight quotation marks and its line break as on the live page.
   quote: ['"Precision at the core, empathy at the', 'helm."'],
   image: "doctor",

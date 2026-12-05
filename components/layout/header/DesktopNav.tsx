@@ -35,6 +35,7 @@ export function DesktopNav({
                 onDark={onDark}
                 pathname={current}
                 variant={variant}
+                overview={!item.dropdownOnly}
               />
             );
           }

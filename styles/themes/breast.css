@@ -20,6 +20,26 @@
   --petal: #f9c9d6; /* decoration */
   --gold: #e8a33d; /* tiny highlights on plum only (stars, sparkles) */
   --line: #f3d9e1; /* borders */
+  /* Reassurance (the FAQ page's "early diagnosis" card): sage text on a mint tint, 5.4:1 */
+  --reassure: #2f6f52;
+  --reassure-soft: #eaf6ef;
+  /* One accent per advancement (/breast-cancer-treatment-advancements/), each with a soft tint.
+     Strong on white / blush / its own tint: rose 5.66 / 5.29 / 4.71, plum 8.58 / 8.03 / 6.97,
+     coral 5.45 / 5.11 / 4.54, amber 5.61 / 5.26 / 4.80, violet 7.03 / 6.58 / 5.79 (all AA). */
+  --adv-rose: #c2255c;
+  --adv-rose-soft: #fde4ec;
+  --adv-plum: #7b2d6f;
+  --adv-plum-soft: #f3e3f0;
+  --adv-coral: #b4462a;
+  --adv-coral-soft: #fbe6df;
+  --adv-amber: #8f5d0e;
+  --adv-amber-soft: #f8ecd6;
+  --adv-violet: #5f4b9e;
+  --adv-violet-soft: #ebe7f6;
+  /* The T cell in the immunotherapy diagrams (client request: "soft teal"). Decoration only, never
+     text; 4.0:1 on white, above the 3:1 needed for graphics. */
+  --tcell: #3d8a8f;
+  --tcell-soft: #dff0f0;
 
   --grad-hero:
     radial-gradient(60% 55% at 85% 15%, rgb(249 201 214 / 0.75), transparent 70%),
